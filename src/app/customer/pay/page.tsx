@@ -23,7 +23,6 @@ export default function CustomerPayPage() {
 
   const bkashNumbers = [
     { num: "01824243829", label: t("আমার বিকাশ পার্সোনাল"), type: t("পার্সোনাল") },
-    { num: "01334432534", label: t("আমার বিকাশ পার্সোনাল"), type: t("পার্সোনাল") },
   ];
 
   const nagadNumbers = [
@@ -451,9 +450,6 @@ export default function CustomerPayPage() {
               </strong>
               <div className="text-xs font-mono font-bold text-[#17352d] flex items-center gap-1.5">
                 <span>👤</span> 01824243829
-              </div>
-              <div className="text-xs font-mono font-bold text-[#17352d] flex items-center gap-1.5">
-                <span>👤</span> 01334432534
               </div>
             </div>
           </div>

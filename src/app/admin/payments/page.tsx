@@ -24,7 +24,6 @@ export default function AdminPaymentsPage() {
 
   const bkashNumbers = [
     { num: "01824243829", label: "আমার বিকাশ পার্সোনাল", type: "পার্সোনাল" },
-    { num: "01334432534", label: "আমার বিকাশ পার্সোনাল", type: "পার্সোনাল" },
   ];
 
   const nagadNumbers = [
@@ -450,9 +449,6 @@ export default function AdminPaymentsPage() {
                   </strong>
                   <div className="text-xs font-mono font-bold text-[#17352d] flex items-center gap-1.5">
                     <span>👤</span> 01824243829
-                  </div>
-                  <div className="text-xs font-mono font-bold text-[#17352d] flex items-center gap-1.5">
-                    <span>👤</span> 01334432534
                   </div>
                 </div>
               </div>
