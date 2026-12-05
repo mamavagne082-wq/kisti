@@ -185,7 +185,7 @@ export async function generateAndSendOtp(
     }
   }
 
-  const smsText = `[RMF Micro Finance] আপনার ওটিপি কোড হলো ${code}। এটি ৫ মিনিটের জন্য কার্যকর থাকবে।`;
+  const smsText = `[AMF Micro Finance] আপনার ওটিপি কোড হলো ${code}। এটি ৫ মিনিটের জন্য কার্যকর থাকবে।`;
   const result = await sendSms(clean, smsText);
 
   return {

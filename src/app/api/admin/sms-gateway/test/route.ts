@@ -8,7 +8,7 @@ export const POST = apiHandler(async (req: Request) => {
   await requireAdmin();
   const body = await req.json();
   const phone = String(body.phone || "").trim();
-  const message = String(body.message || "[RMF Micro Finance] টেস্ট SMS বার্তা সফল হয়েছে!").trim();
+  const message = String(body.message || "[AMF Micro Finance] টেস্ট SMS বার্তা সফল হয়েছে!").trim();
 
   if (!phone) throw new ApiError(400, "টেস্ট করার জন্য মোবাইল নম্বর দিন");
 

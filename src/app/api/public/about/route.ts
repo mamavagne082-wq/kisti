@@ -11,11 +11,11 @@ export const GET = apiHandler(async () => {
 
   return ok({
     about: {
-      companyName: settings.company_name || "RMF Micro Finance",
+      companyName: settings.company_name || "AMF Micro Finance",
       title: settings.about_title || "আমাদের সম্পর্কে",
       text:
         settings.about_text ||
-        "RMF Micro Finance — ক্ষুদ্র ঋণ ও সঞ্চয় ব্যবস্থাপনায় একটি বিশ্বস্ত প্রতিষ্ঠান। আমরা মাঠ পর্যায়ে সহজ শর্তে লোন ও নিরাপদ সঞ্চয়ের সেবা প্রদান করি।",
+        "AMF Micro Finance — ক্ষুদ্র ঋণ ও সঞ্চয় ব্যবস্থাপনায় একটি বিশ্বস্ত প্রতিষ্ঠান। আমরা মাঠ পর্যায়ে সহজ শর্তে লোন ও নিরাপদ সঞ্চয়ের সেবা প্রদান করি।",
       address: settings.company_address || "",
       phone: settings.company_phone || "",
       email: settings.company_email || "",

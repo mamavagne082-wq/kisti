@@ -31,7 +31,7 @@ export default function AboutPage() {
         <div className="w-16 h-16 rounded-2xl bg-white/20 grid place-items-center text-3xl mx-auto mb-3">
           🏦
         </div>
-        <h2 className="text-2xl font-black">{about.companyName || "RMF Micro Finance"}</h2>
+        <h2 className="text-2xl font-black">{about.companyName || "AMF Micro Finance"}</h2>
         <p className="text-emerald-100 text-xs font-bold mt-1">
           {about.title || "সহজ ঋণ | নিরাপদ সঞ্চয় | উন্নত ভবিষ্যৎ"}
         </p>
@@ -39,7 +39,7 @@ export default function AboutPage() {
 
       <div className="bg-white rounded-2xl border border-[#dceae5] p-5 whitespace-pre-line leading-relaxed text-[#173b34] text-xs sm:text-sm shadow-sm">
         {about.text ||
-          "RMF Micro Finance ক্ষুদ্র উদ্যোক্তা, ক্ষুদ্র ব্যবসায়ী ও সাধারণ মানুষের আর্থ-সামাজিক উন্নয়নে সহজ শর্তে ঋণ ও সঞ্চয় সুবিধা প্রদান করে।"}
+          "AMF Micro Finance ক্ষুদ্র উদ্যোক্তা, ক্ষুদ্র ব্যবসায়ী ও সাধারণ মানুষের আর্থ-সামাজিক উন্নয়নে সহজ শর্তে ঋণ ও সঞ্চয় সুবিধা প্রদান করে।"}
       </div>
 
       <div className="bg-white rounded-2xl border border-[#dceae5] p-5 space-y-3 text-xs shadow-sm">

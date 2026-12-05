@@ -4,10 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import LanguageToggle from "@/components/LanguageToggle";
 
-const MAP_URL = "https://maps.app.goo.gl/pmRVxYeGyA1xGxFHA";
-const FACEBOOK_URL = "https://www.facebook.com/share/1DVYSmgi59/";
-const WHATSAPP_URL = "https://wa.me/8801890047742";
-const CALL_URL = "tel:+8801890047742";
+const MAP_URL = "https://maps.app.goo.gl/rckQiNdBJP5ovTwc7";
+const FACEBOOK_URL = "https://www.facebook.com/rockallamin.allamin/";
+const WHATSAPP_URL = "https://wa.me/8801824243829";
+const CALL_URL = "tel:+8801824243829";
 
 const TAP = "focus:outline-none [-webkit-tap-highlight-color:transparent] active:scale-[0.98] transition";
 
@@ -116,8 +116,8 @@ export default function HomeClient() {
       {/* Header */}
       <header className="relative bg-white shadow-sm sticky top-0 z-30">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-          <Link href="/" className={`${TAP} shrink-0`} aria-label="RMF হোম">
-            <img src="/rmf-logo.png" alt="RMF Micro Finance" className="h-10 w-auto" />
+          <Link href="/" className={`${TAP} shrink-0`} aria-label="AMF হোম">
+            <img src="/rmf-logo.png" alt="AMF Micro Finance" className="h-10 w-auto" />
           </Link>
           <nav className="hidden lg:flex items-center gap-6 text-sm font-bold text-[#173b34]">
             <Link href="/customer/login" className={`${TAP} hover:text-[#087f5b]`}>কাস্টমার লগইন</Link>
@@ -163,13 +163,13 @@ export default function HomeClient() {
         {/* Hero */}
         <section className="py-8 md:py-14 grid md:grid-cols-2 gap-8 items-center">
           <div>
-            <span className="inline-block bg-[#dcfce7] text-[#15803d] text-xs font-black px-3 py-1.5 rounded-full">RMF • Riva Micro Finance</span>
+            <span className="inline-block bg-[#dcfce7] text-[#15803d] text-xs font-black px-3 py-1.5 rounded-full">AMF • AMF Micro Finance</span>
             <h1 className="mt-4 text-3xl md:text-5xl font-black leading-tight text-[#14532d]">
               ক্ষুদ্র ব্যবসায়ীদের জন্য
               <span className="block text-[#1d4ed8]">ক্ষুদ্র ঋণ এখন আরও সহজ!</span>
             </h1>
             <p className="mt-4 text-[15px] md:text-base leading-relaxed text-slate-600 font-medium">
-              আপনার ছোট ব্যবসা বড় করার স্বপ্ন পূরণে RMF দিচ্ছে সহজ শর্তে ক্ষুদ্র ব্যবসায়িক ঋণ।
+              আপনার ছোট ব্যবসা বড় করার স্বপ্ন পূরণে AMF দিচ্ছে সহজ শর্তে ক্ষুদ্র ব্যবসায়িক ঋণ।
             </p>
             <ul className="mt-5 space-y-2.5 text-[15px] font-bold text-[#173b34]">
               <li className="flex items-center gap-2.5"><CheckIcon />সহজ আবেদন প্রক্রিয়া</li>
@@ -188,7 +188,7 @@ export default function HomeClient() {
           <div className="relative">
             <img src="/home-shops.png" alt="স্থানীয় ব্যবসা" className="w-full aspect-[4/3] object-cover rounded-[28px] border-4 border-[#bbf7d0] shadow-lg" />
             <div className="absolute -bottom-4 left-4 bg-[#15803d] text-white rounded-2xl px-4 py-2.5 font-black text-sm shadow-lg">
-              আপনার ব্যবসার সঙ্গী <span className="text-[#fde047]">RMF</span>
+              আপনার ব্যবসার সঙ্গী <span className="text-[#fde047]">AMF</span>
             </div>
           </div>
         </section>
@@ -198,12 +198,12 @@ export default function HomeClient() {
           <a href={MAP_URL} target="_blank" rel="noreferrer" className={`bg-white rounded-2xl border border-[#dceae5] p-4 flex flex-col items-center gap-2 text-center shadow-sm ${TAP}`}>
             <span className="w-11 h-11 rounded-full bg-[#ede9fe] text-[#7c3aed] flex items-center justify-center"><PinIcon /></span>
             <strong className="text-sm font-black text-[#173b34]">আমাদের অবস্থান</strong>
-            <span className="text-xs font-medium text-slate-500">বাধ ঘাট, পটুয়াখালী</span>
+            <span className="text-xs font-medium text-slate-500">উলিপুর কুড়িগ্রাম</span>
           </a>
           <a href={FACEBOOK_URL} target="_blank" rel="noreferrer" className={`bg-white rounded-2xl border border-[#dceae5] p-4 flex flex-col items-center gap-2 text-center shadow-sm ${TAP}`}>
             <span className="w-11 h-11 rounded-full bg-[#1877f2] text-white flex items-center justify-center font-black text-xl">f</span>
             <strong className="text-sm font-black text-[#173b34]">ফেসবুক পেজ</strong>
-            <span className="text-xs font-medium text-slate-500">RMF Micro Finance</span>
+            <span className="text-xs font-medium text-slate-500">AMF Micro Finance</span>
           </a>
           <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className={`bg-white rounded-2xl border border-[#dceae5] p-4 flex flex-col items-center gap-2 text-center shadow-sm ${TAP}`}>
             <span className="w-11 h-11 rounded-full bg-[#dcfce7] text-[#16a34a] flex items-center justify-center"><ChatIcon /></span>
@@ -223,7 +223,7 @@ export default function HomeClient() {
           <div>
             <h2 className="text-2xl font-black text-[#14532d]">আমাদের সম্পর্কে</h2>
             <p className="mt-3 text-[15px] leading-relaxed text-slate-600 font-medium">
-              RMF (Riva Micro Finance) একটি বিশ্বস্ত ক্ষুদ্র ঋণদান প্রতিষ্ঠান। দেশের ছোট ব্যবসায়ী, দোকানদার, পেশাজীবী ও উদ্যোক্তাদের পাশে থেকে আমরা দিচ্ছি সহজ শর্তে ক্ষুদ্র ব্যবসায়িক ঋণ, যাতে আপনার ব্যবসা হয় আরও বড়, স্বপ্ন হয় আরও সফল।
+              AMF (AMF Micro Finance) একটি বিশ্বস্ত ক্ষুদ্র ঋণদান প্রতিষ্ঠান। দেশের ছোট ব্যবসায়ী, দোকানদার, পেশাজীবী ও উদ্যোক্তাদের পাশে থেকে আমরা দিচ্ছি সহজ শর্তে ক্ষুদ্র ব্যবসায়িক ঋণ, যাতে আপনার ব্যবসা হয় আরও বড়, স্বপ্ন হয় আরও সফল।
             </p>
             <blockquote className="mt-5 border-l-4 border-[#16a34a] bg-[#f0fdf4] rounded-r-2xl px-4 py-3">
               <p className="text-lg font-black text-[#15803d] leading-snug">“ছোট উদ্যোগ, বড় সম্ভাবনা”</p>
@@ -306,8 +306,8 @@ export default function HomeClient() {
       <footer className="bg-[#14532d] text-white">
         <div className="max-w-6xl mx-auto px-4 py-8 grid md:grid-cols-3 gap-6">
           <div>
-            <img src="/rmf-logo.png" alt="RMF Micro Finance" className="h-10 w-auto bg-white rounded-xl px-2 py-1" />
-            <p className="mt-3 text-sm font-bold text-white/80 leading-relaxed">RMF — Riva Micro Finance।<br />ছোট উদ্যোগ, বড় সম্ভাবনা।</p>
+            <img src="/rmf-logo.png" alt="AMF Micro Finance" className="h-10 w-auto bg-white rounded-xl px-2 py-1" />
+            <p className="mt-3 text-sm font-bold text-white/80 leading-relaxed">AMF — AMF Micro Finance।<br />ছোট উদ্যোগ, বড় সম্ভাবনা।</p>
           </div>
           <div>
             <h4 className="font-black">দ্রুত লিংক</h4>
@@ -333,7 +333,7 @@ export default function HomeClient() {
           </div>
         </div>
         <div className="border-t border-white/15 py-4 text-center text-xs font-bold text-white/70">
-          © 2025 RMF | Riva Micro Finance. সর্বাধিক সেবায় জন্য পাশে আছি।
+          © 2025 AMF | AMF Micro Finance. সর্বাধিক সেবায় জন্য পাশে আছি।
         </div>
       </footer>
     </div>

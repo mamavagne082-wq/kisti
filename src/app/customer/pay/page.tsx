@@ -93,7 +93,7 @@ export default function CustomerPayPage() {
         amount,
         method: method === "bkash" ? t("বিকাশ (bKash)") : t("নগদ (Nagad)"),
         receiverNumber: selectedNumber,
-        trxId: trxId || "RMF-PAY-" + Math.floor(100000 + Math.random() * 900000),
+        trxId: trxId || "AMF-PAY-" + Math.floor(100000 + Math.random() * 900000),
       });
       setShowConfirmModal(false);
     } catch (e: any) {

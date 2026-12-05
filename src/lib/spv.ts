@@ -37,7 +37,7 @@ export async function createSpvPayment(input: SpvCreateInput) {
     body: JSON.stringify({
       amount: Math.round(Number(input.amount) * 100) / 100,
       orderReference: input.orderId,
-      description: input.description || "RMF Micro Finance payment",
+      description: input.description || "AMF Micro Finance payment",
       returnUrl: input.returnUrl,
     }),
   });

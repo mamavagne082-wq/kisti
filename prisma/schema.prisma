@@ -1,4 +1,4 @@
-// Prisma schema — RMF Micro Finance
+// Prisma schema — AMF Micro Finance
 // Database: SQLite (zero-config, file based).
 // Easily switch to PostgreSQL/MySQL later by changing the provider + DATABASE_URL.
 

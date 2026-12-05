@@ -75,7 +75,7 @@ export type Receipt = {
 
 export async function generateReceiptPdf(r: Receipt) {
   const wrap = baseWrap("520px");
-  const company = r.companyName || "RMF Micro Finance";
+  const company = r.companyName || "AMF Micro Finance";
   const date = r.date ? new Date(r.date).toLocaleString() : new Date().toLocaleString();
   const methodLabel: any = { CASH: "নগদ", ONLINE: "অনলাইন", BANK: "ব্যাংক" };
   const cell = "border:1px solid #cbd5e1;padding:7px 9px;";
@@ -140,7 +140,7 @@ export type MonthlyReport = {
 
 export async function generateMonthlyReportPdf(m: MonthlyReport) {
   const wrap = baseWrap("560px");
-  const company = m.companyName || "RMF Micro Finance";
+  const company = m.companyName || "AMF Micro Finance";
   const cell = "border:1px solid #cbd5e1;padding:5px 7px;";
   const th = cell + "background:#eef2ff;font-weight:bold;";
   const box = "border:1px solid #e2e8f0;border-radius:8px;padding:10px;text-align:center;";

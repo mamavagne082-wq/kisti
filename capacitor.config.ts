@@ -7,7 +7,7 @@ const serverUrl = process.env.APP_URL || "";
 
 const config: CapacitorConfig = {
   appId: "com.rmf.microfinance",
-  appName: "RMF Micro Finance",
+  appName: "AMF Micro Finance",
   webDir: "www",
   backgroundColor: "#065f46",
   appendUserAgent: "RMFNative/1",

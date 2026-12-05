@@ -53,7 +53,7 @@ export default function AppLock() {
       const mod: any = await import("@aparajita/capacitor-biometric-auth");
       const BiometricAuth = mod.BiometricAuth;
       await BiometricAuth.authenticate({
-        reason: t("RMF Micro Finance আনলক করুন"),
+        reason: t("AMF Micro Finance আনলক করুন"),
         cancelTitle: t("বাতিল"),
       });
       unlock();
@@ -91,7 +91,7 @@ export default function AppLock() {
       <div className="w-full max-w-sm rounded-3xl bg-white p-7 text-center shadow-2xl">
         <div className="text-5xl mb-2">🔒</div>
         <h1 className="text-lg font-extrabold text-slate-800">{t("অ্যাপ লক করা আছে")}</h1>
-        <p className="text-xs text-slate-500 mt-1">RMF Micro Finance</p>
+        <p className="text-xs text-slate-500 mt-1">AMF Micro Finance</p>
 
         <button
           onClick={tryBiometric}

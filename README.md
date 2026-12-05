@@ -1,4 +1,4 @@
-# 🏦 RMF Micro Finance
+# 🏦 AMF Micro Finance
 
 ক্ষুদ্রঋণ (লোন) ও সঞ্চয় ব্যবস্থাপনার জন্য সম্পূর্ণ ওয়েব-ভিত্তিক অ্যাপ্লিকেশন — **এডমিন পোর্টাল** + **কাস্টমার পোর্টাল**, সাথে GitHub Actions দিয়ে স্বয়ংক্রিয় **Android APK** বিল্ড।
 
@@ -91,7 +91,7 @@ npm run dev               # http://localhost:3000
 ```bash
 git init
 git add .
-git commit -m "feat: RMF Micro Finance v1.0"
+git commit -m "feat: AMF Micro Finance v1.0"
 git branch -M main
 git remote add origin https://github.com/<আপনার-ইউজার>/rmf-micro-finance.git
 git push -u origin main
@@ -115,8 +115,8 @@ git push -u origin main
 ### APK ডাউনলোড কোথায়?
 
 1. GitHub রিপো → **Actions** ট্যাব → "Build Android APK" workflow-এর সর্বশেষ রান খুলুন
-2. নিচে **Artifacts** সেকশন → `rmf-micro-finance-apk` ডাউনলোড করুন
-3. ZIP খুললেই পাবেন `RMF-Micro-Finance-main.apk` — মোবাইলে ইনস্টল করুন 📲
+2. নিচে **Artifacts** সেকশন → `amf-micro-finance-apk` ডাউনলোড করুন
+3. ZIP খুললেই পাবেন `AMF-Micro-Finance-main.apk` — মোবাইলে ইনস্টল করুন 📲
 
 ### Release APK (প্লে স্টোর/পাবলিক রিলিজের জন্য)
 
@@ -173,4 +173,4 @@ rmf-micro-finance/
 
 ---
 
-© 2026 RMF Micro Finance
+© 2026 AMF Micro Finance

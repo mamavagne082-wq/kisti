@@ -52,10 +52,10 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
           </button>
           <Link href="/customer" className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-white text-[#087f5b] flex items-center justify-center text-xs font-black shadow-sm">
-              RMF
+              AMF
             </div>
             <div>
-              <div className="font-black text-sm tracking-tight leading-tight">RMF</div>
+              <div className="font-black text-sm tracking-tight leading-tight">AMF</div>
               <div className="text-[9px] text-emerald-100 uppercase tracking-wider -mt-0.5">Micro Finance</div>
             </div>
           </Link>
@@ -88,10 +88,10 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
               <div className="flex items-center justify-between pb-4 border-b border-[#edf3f0]">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-lg bg-[#087f5b] text-white grid place-items-center text-xs font-black">
-                    RMF
+                    AMF
                   </div>
                   <div>
-                    <strong className="block text-sm font-bold text-[#103c32]">RMF Micro Finance</strong>
+                    <strong className="block text-sm font-bold text-[#103c32]">AMF Micro Finance</strong>
                     <small className="text-[11px] text-[#70827d]">{t("কাস্টমার মেনু")}</small>
                   </div>
                 </div>
@@ -205,7 +205,7 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
       {/* WhatsApp Quick Chat Button */}
       {wa && (
         <a
-          href={waLink(wa, t("আসসালামু আলাইকুম, RMF Micro Finance হেল্পলাইনে যোগাযোগ করতে চাই।"))}
+          href={waLink(wa, t("আসসালামু আলাইকুম, AMF Micro Finance হেল্পলাইনে যোগাযোগ করতে চাই।"))}
           target="_blank"
           rel="noreferrer"
           aria-label="WhatsApp Support"

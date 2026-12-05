@@ -85,7 +85,7 @@ export default function AdminDashboard() {
             {t("আপনার স্বপ্ন, আমাদের উদ্যোগ")}
           </h1>
           <p className="mt-1.5 text-[13px] leading-snug text-[#74857f]">
-            {t("RMF Micro Finance-এর সঙ্গে সহজ ও নিরাপদ আর্থিক ব্যবস্থাপনা।")}
+            {t("AMF Micro Finance-এর সঙ্গে সহজ ও নিরাপদ আর্থিক ব্যবস্থাপনা।")}
           </p>
           <Link
             href="/admin/customers"

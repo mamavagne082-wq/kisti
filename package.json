@@ -1,8 +1,8 @@
 {
-  "name": "rmf-micro-finance",
+  "name": "amf-micro-finance",
   "version": "1.0.0",
   "private": true,
-  "description": "RMF Micro Finance - Loan & Savings Management System (Admin + Customer Portal)",
+  "description": "AMF Micro Finance - Loan & Savings Management System (Admin + Customer Portal)",
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",

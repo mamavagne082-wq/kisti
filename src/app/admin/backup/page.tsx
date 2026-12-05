@@ -24,7 +24,7 @@ export default function BackupPage() {
   function generateBackupData() {
     return {
       exportedAt: new Date().toISOString(),
-      system: "RMF Micro Finance",
+      system: "AMF Micro Finance",
       totalCustomers: customers.length,
       totalLoans: loans.length,
       settings,
@@ -42,7 +42,7 @@ export default function BackupPage() {
     try {
       const data = generateBackupData();
       const dateStr = new Date().toISOString().slice(0, 10);
-      const fileName = `RMF_Backup_${dateStr}.json`;
+      const fileName = `AMF_Backup_${dateStr}.json`;
       const jsonStr = JSON.stringify(data, null, 2);
       const blob = new Blob([jsonStr], { type: "application/json" });
 
@@ -51,8 +51,8 @@ export default function BackupPage() {
       if (typeof navigator !== "undefined" && navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
           await navigator.share({
-            title: "RMF Micro Finance Database Backup",
-            text: `RMF ব্যাকআপ ফাইল (${dateStr}) - Google Drive-এ সংরক্ষণ করুন`,
+            title: "AMF Micro Finance Database Backup",
+            text: `AMF ব্যাকআপ ফাইল (${dateStr}) - Google Drive-এ সংরক্ষণ করুন`,
             files: [file],
           });
           setMsg(t("✅ Google Drive-এ সফলভাবে ফাইল পাঠানো হয়েছে!"));
@@ -94,7 +94,7 @@ export default function BackupPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `rmf-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `amf-backup-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -119,7 +119,7 @@ export default function BackupPage() {
       }));
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(custRows), "Customers");
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(loanRows), "Loans");
-      XLSX.writeFile(wb, `rmf-export-${new Date().toISOString().slice(0, 10)}.xlsx`);
+      XLSX.writeFile(wb, `amf-export-${new Date().toISOString().slice(0, 10)}.xlsx`);
       setMsg(t("✅ Excel (Customers + Loans) এক্সপোর্ট সফল হয়েছে"));
     } catch (e: any) {
       setErr(t("Excel তৈরি হয়নি: ") + (e?.message || e));

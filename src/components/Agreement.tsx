@@ -121,7 +121,7 @@ export default function Agreement({ loan, customer }: { loan: any; customer: any
       const row = (k: string, v: any) => `<tr><td style="padding:4px 8px;color:#475569;width:40%">${k}</td><td style="padding:4px 8px;font-weight:600">${v ?? "—"}</td></tr>`;
       wrap.innerHTML =
         `<div style="text-align:center;border-bottom:3px solid #065f46;padding-bottom:10px;margin-bottom:14px">` +
-        `<div style="font-size:22px;font-weight:800;color:#065f46">${c.companyName || "RMF Micro Finance"}</div>` +
+        `<div style="font-size:22px;font-weight:800;color:#065f46">${c.companyName || "AMF Micro Finance"}</div>` +
         `<div style="font-size:12px;color:#475569">${c.address || ""} ${c.phone ? "• " + c.phone : ""}</div>` +
         `<div style="font-size:15px;font-weight:700;margin-top:8px">${t("ঋণ চুক্তিপত্র / স্যাঙ্কশন লেটার")}</div>` +
         `</div>` +

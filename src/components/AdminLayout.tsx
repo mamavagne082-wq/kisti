@@ -81,7 +81,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     if (pathname?.startsWith("/admin/audit")) return t("অডিট লগ");
     if (pathname?.startsWith("/admin/backup")) return t("ব্যাকআপ");
     if (pathname?.startsWith("/admin/settings")) return t("সেটিংস");
-    return "RMF Micro Finance";
+    return "AMF Micro Finance";
   };
 
   return (
@@ -130,10 +130,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       >
         <div className="flex items-center gap-3 px-5 pt-5 pb-3.5 border-b border-[#edf0ef]">
           <div className="w-14 h-14 rounded-[18px] bg-[#07805f] text-white grid place-items-center font-black text-base shadow-[0_7px_15px_#0871582b]">
-            RMF
+            AMF
           </div>
           <div className="min-w-0">
-            <strong className="block text-[19px] font-extrabold text-[#17352d] leading-tight">RMF Micro Finance</strong>
+            <strong className="block text-[19px] font-extrabold text-[#17352d] leading-tight">AMF Micro Finance</strong>
             <span className="block text-xs text-[#9aaba6] mt-0.5">{t("সহজ সেবা • নিরাপদ সংস্থা")}</span>
           </div>
         </div>

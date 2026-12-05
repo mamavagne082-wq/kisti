@@ -8,7 +8,7 @@ export default function SettingsPage() {
   const router = useRouter();
   const [session, setSession] = useState<any>(null);
   const [info, setInfo] = useState<any>({
-    companyName: "RMF Micro Finance",
+    companyName: "AMF Micro Finance",
     title: "সহজ সেবা | নিরাপদ সংস্থা | উন্নত ভবিষ্যৎ",
     phone: "09649997742",
     email: "admin@rmfbd.online",

@@ -10,11 +10,11 @@ import SessionRestore from "@/components/SessionRestore";
 import I18nProvider from "@/components/I18nProvider";
 
 export const metadata: Metadata = {
-  title: "RMF Micro Finance",
-  description: "RMF Micro Finance — Loan & Savings Management System",
+  title: "AMF Micro Finance",
+  description: "AMF Micro Finance — Loan & Savings Management System",
   manifest: "/manifest.webmanifest",
   icons: { icon: "/logo.png", apple: "/logo.png" },
-  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "RMF Micro Finance" },
+  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "AMF Micro Finance" },
 };
 
 export const viewport: Viewport = {

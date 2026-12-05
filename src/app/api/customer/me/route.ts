@@ -75,7 +75,7 @@ export const GET = apiHandler(async () => {
     where: { OR: [{ mobile: customer.mobile }, { customerId: customer.id }] },
     orderBy: { createdAt: "desc" },
   });
-  const companyName = (await prisma.setting.findUnique({ where: { key: "company_name" } }))?.value || "RMF Micro Finance";
+  const companyName = (await prisma.setting.findUnique({ where: { key: "company_name" } }))?.value || "AMF Micro Finance";
 
   return ok({
     profile: {

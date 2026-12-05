@@ -56,7 +56,7 @@ export const POST = apiHandler(async (req: Request) => {
         orderId: record.id,
         amount: amt,
         description:
-          purpose === "LOAN_INSTALLMENT" ? "RMF লোন কিস্তি" : "RMF সঞ্চয় জমা",
+          purpose === "LOAN_INSTALLMENT" ? "AMF লোন কিস্তি" : "AMF সঞ্চয় জমা",
         returnUrl,
       });
 

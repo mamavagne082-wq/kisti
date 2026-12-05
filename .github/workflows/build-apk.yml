@@ -1,5 +1,5 @@
 # ═══════════════════════════════════════════════════════════════
-#  RMF Micro Finance — Automatic Android APK Build
+#  AMF Micro Finance — Automatic Android APK Build
 #
 #  প্রতিবার main ব্রাঞ্চ নতুন কোড push করলেই এই workflow:
 #    1. ওয়েব অ্যাপ বিল্ড করবে
@@ -133,9 +133,9 @@ jobs:
 
       - name: 📤 Rename APK
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk RMF-Micro-Finance-${VERSION_NAME}.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk AMF-Micro-Finance-${VERSION_NAME}.apk
           # রিলিজে সবসময় একই নামে রাখা হয়, যাতে ডাউনলোড লিংক কখনো না বদলায়
-          cp android/app/build/outputs/apk/debug/app-debug.apk RMF-Micro-Finance.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk AMF-Micro-Finance.apk
 
       # APK → GitHub Actions Artifacts (৩ দিন সংরক্ষিত)
       # quota ভরে গেলে এই স্টেপ ব্যর্থ হবে না (continue-on-error) — APK নিচের
@@ -144,8 +144,8 @@ jobs:
         uses: actions/upload-artifact@v4
         continue-on-error: true
         with:
-          name: rmf-micro-finance-apk
-          path: RMF-Micro-Finance-${{ env.VERSION_NAME }}.apk
+          name: amf-micro-finance-apk
+          path: AMF-Micro-Finance-${{ env.VERSION_NAME }}.apk
           retention-days: 3
           if-no-files-found: warn
 
@@ -158,10 +158,10 @@ jobs:
         run: |
           TAG="apk-latest"
           if gh release view "$TAG" > /dev/null 2>&1; then
-            gh release upload "$TAG" RMF-Micro-Finance.apk --clobber
+            gh release upload "$TAG" AMF-Micro-Finance.apk --clobber
           else
-            gh release create "$TAG" RMF-Micro-Finance.apk \
-              --title "RMF Micro Finance — APK (latest build)" \
+            gh release create "$TAG" AMF-Micro-Finance.apk \
+              --title "AMF Micro Finance — APK (latest build)" \
               --latest=false \
               --notes "Auto build • branch: $GITHUB_REF_NAME • commit: $GITHUB_SHA"
           fi
@@ -171,6 +171,6 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: RMF-Micro-Finance-${{ env.VERSION_NAME }}.apk
+          files: AMF-Micro-Finance-${{ env.VERSION_NAME }}.apk
           generate_release_notes: true
-          name: RMF Micro Finance ${{ env.VERSION_NAME }}
+          name: AMF Micro Finance ${{ env.VERSION_NAME }}

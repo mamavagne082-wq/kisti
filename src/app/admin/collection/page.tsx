@@ -256,12 +256,12 @@ export default function CollectionPage() {
         <div className="flex items-center gap-3">
           <img
             src="/banner.jpg"
-            alt="RMF Micro Finance"
+            alt="AMF Micro Finance"
             className="h-[58px] w-[92px] shrink-0 rounded-[10px] object-cover object-left sm:h-[68px] sm:w-[120px]"
           />
           <div className="min-w-0">
             <h2 className="m-0 text-[16px] font-black leading-tight text-[#163c35] sm:text-[18px]">{t("দৈনিক কালেকশন রিপোর্ট")}</h2>
-            <p className="m-0 mt-0.5 text-[12px] text-[#74857f]">RMF Micro Finance</p>
+            <p className="m-0 mt-0.5 text-[12px] text-[#74857f]">AMF Micro Finance</p>
             <p className="m-0 text-[11px] text-[#74857f]">{t("তারিখ")}: {shortDate}</p>
           </div>
         </div>

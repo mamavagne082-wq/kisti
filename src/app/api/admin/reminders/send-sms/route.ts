@@ -20,7 +20,7 @@ export const POST = apiHandler(async (req: Request) => {
   if (!finalMessage) {
     const daysText = overdueDays > 0 ? `${overdueDays} দিন অতিবাহিত` : "আজকের তারিখ";
     const amountText = Math.round(Number(amount) || 0).toLocaleString();
-    finalMessage = `[RMF Micro Finance] সম্মানিত ${name || "গ্রাহক"}, আপনার মোট বকেয়া ৳ ${amountText} (${daysText})। অনুগ্রহ করে দ্রুত পরিশোধ করুন। যোগাযোগ: ${hotline}`;
+    finalMessage = `[AMF Micro Finance] সম্মানিত ${name || "গ্রাহক"}, আপনার মোট বকেয়া ৳ ${amountText} (${daysText})। অনুগ্রহ করে দ্রুত পরিশোধ করুন। যোগাযোগ: ${hotline}`;
   }
 
   const result = await sendSms(mobile, finalMessage);

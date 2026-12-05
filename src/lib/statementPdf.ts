@@ -24,7 +24,7 @@ function esc(v: any) {
   return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-export async function generateStatementPdf(data: any, companyName = "RMF Micro Finance") {
+export async function generateStatementPdf(data: any, companyName = "AMF Micro Finance") {
   const { default: html2canvas } = await import("html2canvas");
   const { jsPDF } = await import("jspdf");
 

@@ -10,15 +10,15 @@ import bcrypt from "bcryptjs";
 const prisma = new PrismaClient();
 
 const DEFAULTS = {
-  company_name: "RMF Micro Finance",
+  company_name: "ALAMIN Micro Finance",
   about_title: "আমাদের সম্পর্কে",
   about_text:
-    "RMF Micro Finance একটি বিশ্বস্ত ক্ষুদ্রঋণ ও সঞ্চয় সেবাদানকারী প্রতিষ্ঠান। আমরা মাঠ পর্যায়ে সহজ শর্তে লোন এবং নিরাপদ সঞ্চয়ের সুযোগ প্রদান করি।\n\nআমাদের লক্ষ্য — প্রান্তিক ও খুচ্রো উদ্যোক্তাদের আর্থিকভাবে স্বাবলম্বী করে তোলা।\n\nসেবাসমূহ:\n• সহজ শর্তে ক্ষুদ্রঋণ (দৈনিক/সাপ্তাহিক/মাসিক কিস্তি)\n• নিরাপদ সঞ্চয় স্কিম\n• দ্রুত ও ডিজিটাল পেমেন্ট সুবিধা (বিকাশ, নগদ, রকেট, কার্ড)",
+    "AMF Micro Finance একটি বিশ্বস্ত ক্ষুদ্রঋণ ও সঞ্চয় সেবাদানকারী প্রতিষ্ঠান। আমরা মাঠ পর্যায়ে সহজ শর্তে লোন এবং নিরাপদ সঞ্চয়ের সুযোগ প্রদান করি।\n\nআমাদের লক্ষ্য — প্রান্তিক ও খুচ্রো উদ্যোক্তাদের আর্থিকভাবে স্বাবলম্বী করে তোলা।\n\nসেবাসমূহ:\n• সহজ শর্তে ক্ষুদ্রঋণ (দৈনিক/সাপ্তাহিক/মাসিক কিস্তি)\n• নিরাপদ সঞ্চয় স্কিম\n• দ্রুত ও ডিজিটাল পেমেন্ট সুবিধা (বিকাশ, নগদ, রকেট, কার্ড)",
   company_address: "বরিশাল, বাংলাদেশ",
-  company_phone: "01890047742",
-  company_email: "mdreanislam01@gmail.com",
+  company_phone: "01824243829",
+  company_email: "alaminislam3829@gmail.com",
   daily_target: "10000",
-  company_whatsapp: "01890047742",
+  company_whatsapp: "01824243829",
   whatsapp_qr: "",
   bkash_qr: "",
   nagad_qr: "",
@@ -39,9 +39,9 @@ async function main() {
 
   try {
     await prisma.staff.deleteMany({
-      where: { email: "mdreanislam6@gmail.com" },
+      where: { email: "alaminislam3829@gmail.com" },
     });
-  } catch (_) {}
+  } catch (_) { }
 
   const existing = await prisma.staff.findFirst({
     where: phone ? { OR: [{ email }, { phone }] } : { email },
