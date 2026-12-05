@@ -755,7 +755,7 @@ export const EN: Record<string, string> = {
   "স্বাগতম,": "Welcome,",
   "স্লোগান": "Slogan",
   "হটলাইন / ফোন": "Hotline / phone",
-  "হটলাইন: 09649997742 • ওয়েবসাইট: rmfbd.online": "Hotline: 09649997742 • Website: rmfbd.online",
+  "হটলাইন: 01824243829 • ওয়েবসাইট: rmfbd.online": "Hotline: 01824243829 • Website: rmfbd.online",
   "— নির্বাচন করুন —": "— Select —",
   "← আবার কোড পাঠান": "← Resend code",
   "← একাউন্ট আছে? লগইন করুন": "← Already have an account? Log in",

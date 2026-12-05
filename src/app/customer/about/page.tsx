@@ -60,7 +60,7 @@ export default function AboutPage() {
           </p>
         )}
         {!about.address && !about.phone && !about.email && (
-          <p className="text-[#70827d]">{t("হটলাইন: 09649997742 • ওয়েবসাইট: rmfbd.online")}</p>
+          <p className="text-[#70827d]">{t("হটলাইন: 01824243829 • ওয়েবসাইট: rmfbd.online")}</p>
         )}
       </div>
     </div>

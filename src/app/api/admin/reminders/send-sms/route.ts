@@ -14,7 +14,7 @@ export const POST = apiHandler(async (req: Request) => {
 
   // Fetch hotline from settings or default
   const phoneSetting = await prisma.setting.findUnique({ where: { key: "company_phone" } });
-  const hotline = phoneSetting?.value || "09649997742";
+  const hotline = phoneSetting?.value || "01824243829";
 
   let finalMessage = customMsg?.trim();
   if (!finalMessage) {

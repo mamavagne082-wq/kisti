@@ -10,7 +10,7 @@ export default function SettingsPage() {
   const [info, setInfo] = useState<any>({
     companyName: "AMF Micro Finance",
     title: "সহজ সেবা | নিরাপদ সংস্থা | উন্নত ভবিষ্যৎ",
-    phone: "09649997742",
+    phone: "01824243829",
     email: "admin@rmfbd.online",
     address: "ঢাকা, বাংলাদেশ",
   });

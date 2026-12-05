@@ -887,13 +887,13 @@ function CustomerDashboardContent() {
 
             <div className="space-y-3 text-xs">
               <a
-                href={telLink("09649997742")}
+                href={telLink("01824243829")}
                 className="flex items-center gap-3 p-3 rounded-xl bg-[#e9f8f1] text-[#087f5b] font-bold hover:bg-[#d8f2e5] transition"
               >
                 <span className="text-xl">📞</span>
                 <div>
                   <span className="block text-xs">{t("অফিস হটলাইন")}</span>
-                  <span className="text-sm font-extrabold">09649997742</span>
+                  <span className="text-sm font-extrabold">01824243829</span>
                 </div>
               </a>
 
