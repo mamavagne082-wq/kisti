@@ -11,7 +11,7 @@ export default function AdminPaymentsPage() {
   // 2-Step Payment Gateway state matching Screen design
   const [step, setStep] = useState<1 | 2>(1);
   const [method, setMethod] = useState<"bkash" | "nagad">("bkash");
-  const [selectedNumber, setSelectedNumber] = useState("01890047742");
+  const [selectedNumber, setSelectedNumber] = useState("01824243829");
   const [amount, setAmount] = useState<number>(0);
   const [isCustomAmount, setIsCustomAmount] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
@@ -23,12 +23,12 @@ export default function AdminPaymentsPage() {
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
 
   const bkashNumbers = [
-    { num: "01890047742", label: "আমার বিকাশ পার্সোনাল", type: "পার্সোনাল" },
+    { num: "01824243829", label: "আমার বিকাশ পার্সোনাল", type: "পার্সোনাল" },
     { num: "01334432534", label: "আমার বিকাশ পার্সোনাল", type: "পার্সোনাল" },
   ];
 
   const nagadNumbers = [
-    { num: "01890047742", label: "আমার নগদ পার্সোনাল", type: "পার্সোনাল" },
+    { num: "01824243829", label: "আমার নগদ পার্সোনাল", type: "পার্সোনাল" },
   ];
 
   useEffect(() => {
@@ -44,7 +44,7 @@ export default function AdminPaymentsPage() {
 
   function selectMethod(m: "bkash" | "nagad") {
     setMethod(m);
-    setSelectedNumber("01890047742");
+    setSelectedNumber("01824243829");
     setStep(2);
   }
 
@@ -449,7 +449,7 @@ export default function AdminPaymentsPage() {
                     {t("বিকাশ (bKash)")}
                   </strong>
                   <div className="text-xs font-mono font-bold text-[#17352d] flex items-center gap-1.5">
-                    <span>👤</span> 01890047742
+                    <span>👤</span> 01824243829
                   </div>
                   <div className="text-xs font-mono font-bold text-[#17352d] flex items-center gap-1.5">
                     <span>👤</span> 01334432534
@@ -466,7 +466,7 @@ export default function AdminPaymentsPage() {
                     {t("নগদ (Nagad)")}
                   </strong>
                   <div className="text-xs font-mono font-bold text-[#17352d] flex items-center gap-1.5">
-                    <span>👤</span> 01890047742
+                    <span>👤</span> 01824243829
                   </div>
                 </div>
               </div>

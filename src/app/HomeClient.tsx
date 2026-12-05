@@ -213,7 +213,7 @@ export default function HomeClient() {
           <a href={CALL_URL} className={`bg-white rounded-2xl border border-[#dceae5] p-4 flex flex-col items-center gap-2 text-center shadow-sm ${TAP}`}>
             <span className="w-11 h-11 rounded-full bg-[#dcfce7] text-[#15803d] flex items-center justify-center"><PhoneIcon /></span>
             <strong className="text-sm font-black text-[#173b34]">সরাসরি কল করুন</strong>
-            <span className="text-xs font-black text-[#15803d]">01890047742</span>
+            <span className="text-xs font-black text-[#15803d]">01824243829</span>
           </a>
         </section>
 
@@ -262,11 +262,11 @@ export default function HomeClient() {
         <section className="mt-10 grid md:grid-cols-2 gap-3">
           <div className="bg-white rounded-3xl border border-[#dceae5] p-5 md:p-6 shadow-sm">
             <h3 className="text-lg font-black text-[#14532d] flex items-center gap-2"><span className="text-[#7c3aed]"><PinIcon /></span> আমাদের ঠিকানা</h3>
-            <p className="mt-2 text-[15px] font-black text-[#1d4ed8] leading-snug">বশির ভিলা শাপলা সড়ক বাধ ঘাট, পটুয়াখালী</p>
+            <p className="mt-2 text-[15px] font-black text-[#1d4ed8] leading-snug">উলিপুর কুড়িগ্রাম</p>
             <p className="mt-4 text-sm font-bold text-[#173b34]">যোগাযোগ:</p>
             <div className="mt-2 flex flex-wrap gap-2">
-              <a href="tel:+8801890047742" className={`min-h-[44px] px-4 rounded-full bg-[#e9f8f1] text-[#087f5b] font-black text-sm flex items-center gap-2 ${TAP}`}>📞 01890047742</a>
-              <a href="tel:+8809649997742" className={`min-h-[44px] px-4 rounded-full bg-[#e9f8f1] text-[#087f5b] font-black text-sm flex items-center gap-2 ${TAP}`}>📞 09649997742</a>
+              <a href="tel:+8801824243829" className={`min-h-[44px] px-4 rounded-full bg-[#e9f8f1] text-[#087f5b] font-black text-sm flex items-center gap-2 ${TAP}`}>📞 01824243829</a>
+              <a href="tel:+8801824243829" className={`min-h-[44px] px-4 rounded-full bg-[#e9f8f1] text-[#087f5b] font-black text-sm flex items-center gap-2 ${TAP}`}>📞 01824243829</a>
             </div>
           </div>
           <div className="bg-white rounded-3xl border border-[#dceae5] overflow-hidden shadow-sm flex flex-col">
@@ -283,7 +283,7 @@ export default function HomeClient() {
                 <rect x="300" y="150" width="80" height="45" fill="#ffffff" stroke="#e2e8f0" />
               </svg>
               <span className="absolute left-3 top-3 bg-white/95 rounded-full shadow px-3 py-1.5 text-xs font-black text-[#173b34] flex items-center gap-1.5">
-                <span className="text-[#dc2626]"><PinIcon className="w-4 h-4" /></span> বশির ভিলা, পটুয়াখালী
+                <span className="text-[#dc2626]"><PinIcon className="w-4 h-4" /></span> উলিপুর কুড়িগ্রাম
               </span>
               <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                 <span className="relative flex items-center justify-center">
@@ -293,7 +293,7 @@ export default function HomeClient() {
               </span>
             </div>
             <div className="p-4 md:p-5 flex items-center justify-between gap-3">
-              <p className="text-sm font-bold text-[#173b34] leading-snug">বশির ভিলা শাপলা সড়ক<br />বাধ ঘাট, পটুয়াখালী</p>
+              <p className="text-sm font-bold text-[#173b34] leading-snug">উলিপুর কুড়িগ্রাম<br />উলিপুর কুড়িগ্রাম</p>
               <a href={MAP_URL} target="_blank" rel="noreferrer" className={`shrink-0 min-h-[46px] px-4 rounded-full bg-[#15803d] hover:bg-[#166534] text-white text-sm font-black flex items-center gap-2 shadow-md ${TAP}`}>
                 <span className="text-white"><PinIcon className="w-4 h-4" /></span> View on Google Maps
               </a>
@@ -319,11 +319,11 @@ export default function HomeClient() {
           </div>
           <div>
             <h4 className="font-black">যোগাযোগ</h4>
-            <p className="mt-3 text-sm font-bold text-white/80 leading-relaxed">বশির ভিলা শাপলা সড়ক বাধ ঘাট, পটুয়াখালী</p>
+            <p className="mt-3 text-sm font-bold text-white/80 leading-relaxed">উলিপুর কুড়িগ্রাম</p>
             <p className="mt-2 text-sm font-black">
-              <a href="tel:+8801890047742" className={TAP}>01890047742</a>
+              <a href="tel:+8801824243829" className={TAP}>01824243829</a>
               <span className="mx-2 text-white/50">|</span>
-              <a href="tel:+8809649997742" className={TAP}>09649997742</a>
+              <a href="tel:+8801824243829" className={TAP}>01824243829</a>
             </p>
             <div className="mt-3 flex items-center gap-2">
               <a href={FACEBOOK_URL} target="_blank" rel="noreferrer" aria-label="ফেসবুক" className={`w-9 h-9 rounded-full bg-[#1877f2] text-white flex items-center justify-center font-black ${TAP}`}>f</a>

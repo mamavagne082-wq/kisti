@@ -7,7 +7,7 @@ export default function CustomerPayPage() {
   const [data, setData] = useState<any>(null);
   const [step, setStep] = useState<1 | 2>(1);
   const [method, setMethod] = useState<"bkash" | "nagad">("bkash");
-  const [selectedNumber, setSelectedNumber] = useState("01890047742");
+  const [selectedNumber, setSelectedNumber] = useState("01824243829");
   const [amount, setAmount] = useState<number>(0);
   const [purpose, setPurpose] = useState<"LOAN_INSTALLMENT" | "SAVING_DEPOSIT">("LOAN_INSTALLMENT");
   const [isCustomAmount, setIsCustomAmount] = useState(false);
@@ -22,12 +22,12 @@ export default function CustomerPayPage() {
   const [err, setErr] = useState("");
 
   const bkashNumbers = [
-    { num: "01890047742", label: t("আমার বিকাশ পার্সোনাল"), type: t("পার্সোনাল") },
+    { num: "01824243829", label: t("আমার বিকাশ পার্সোনাল"), type: t("পার্সোনাল") },
     { num: "01334432534", label: t("আমার বিকাশ পার্সোনাল"), type: t("পার্সোনাল") },
   ];
 
   const nagadNumbers = [
-    { num: "01890047742", label: t("আমার নগদ পার্সোনাল"), type: t("পার্সোনাল") },
+    { num: "01824243829", label: t("আমার নগদ পার্সোনাল"), type: t("পার্সোনাল") },
   ];
 
   useEffect(() => {
@@ -50,8 +50,8 @@ export default function CustomerPayPage() {
 
   function selectMethod(m: "bkash" | "nagad") {
     setMethod(m);
-    if (m === "bkash") setSelectedNumber("01890047742");
-    if (m === "nagad") setSelectedNumber("01890047742");
+    if (m === "bkash") setSelectedNumber("01824243829");
+    if (m === "nagad") setSelectedNumber("01824243829");
     setStep(2);
   }
 
@@ -450,7 +450,7 @@ export default function CustomerPayPage() {
                 {t("বিকাশ (bKash)")}
               </strong>
               <div className="text-xs font-mono font-bold text-[#17352d] flex items-center gap-1.5">
-                <span>👤</span> 01890047742
+                <span>👤</span> 01824243829
               </div>
               <div className="text-xs font-mono font-bold text-[#17352d] flex items-center gap-1.5">
                 <span>👤</span> 01334432534
@@ -468,7 +468,7 @@ export default function CustomerPayPage() {
                 {t("নগদ (Nagad)")}
               </strong>
               <div className="text-xs font-mono font-bold text-[#17352d] flex items-center gap-1.5">
-                <span>👤</span> 01890047742
+                <span>👤</span> 01824243829
               </div>
             </div>
           </div>

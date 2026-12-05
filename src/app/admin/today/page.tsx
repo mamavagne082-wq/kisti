@@ -187,7 +187,7 @@ export default function TodayDuePage() {
   function openSms(client: DueClient) {
     const days = client.overdueDays || 1;
     const amount = Math.round(client.outstanding || client.due || client.installmentAmount || 0).toLocaleString();
-    const defaultText = `[AMF Micro Finance] সম্মানিত ${client.name}, আপনার মোট বকেয়া ৳ ${amount} (${days} দিন বকেয়া)। অনুগ্রহ করে দ্রুত কিস্তির টাকা পরিশোধ করুন। যোগাযোগ: 01890047742`;
+    const defaultText = `[AMF Micro Finance] সম্মানিত ${client.name}, আপনার মোট বকেয়া ৳ ${amount} (${days} দিন বকেয়া)। অনুগ্রহ করে দ্রুত কিস্তির টাকা পরিশোধ করুন। যোগাযোগ: 01824243829`;
 
     setSelectedClient(client);
     setCustomMsg(defaultText);

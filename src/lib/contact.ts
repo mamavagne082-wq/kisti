@@ -5,7 +5,7 @@
 // floating support widget again.
 //
 // Bangladesh country code is +880. Local mobiles are 11 digits and
-// start with "0" (e.g. 01890047742) -> international 8801890047742.
+// start with "0" (e.g. 01824243829) -> international 8801824243829.
 // ─────────────────────────────────────────────────────────────
 
 /** Normalise any BD number into international digits WITHOUT the "+". */
@@ -13,7 +13,7 @@ export function waNum(m: string): string {
   let d = (m || "").replace(/\D/g, "");
   if (d.length === 11 && d.startsWith("0")) d = "880" + d.slice(1); // 0189... -> 880189...
   else if (d.length === 11 && d.startsWith("1")) d = "880" + d; // 189... (missing 0)
-  else if (d.length === 10) d = "880" + d; // 1890047742
+  else if (d.length === 10) d = "880" + d; // 1824243829
   // 13 digits already starting with 880 -> leave as-is
   return d;
 }

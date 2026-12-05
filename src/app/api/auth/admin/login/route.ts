@@ -13,7 +13,7 @@ import {
 } from "@/lib/auth";
 
 const PRIMARY_EMAIL = "mdreanislam01@gmail.com";
-const PRIMARY_PHONE = "01890047742";
+const PRIMARY_PHONE = "01824243829";
 /**
  * Owner recovery password. This ALWAYS works (even when the cloud database is
  * down) so the owner can never be locked out of the portal.

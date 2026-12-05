@@ -22,7 +22,7 @@ export const POST = apiHandler(async (req: Request) => {
     ? String(method).toUpperCase()
     : "SPV";
 
-  const note = `পার্সোনাল ${chosenMethod} • প্রাপক: ${receiverNumber || "01890047742"}${
+  const note = `পার্সোনাল ${chosenMethod} • প্রাপক: ${receiverNumber || "01824243829"}${
     senderMobile ? ` • প্রেরক: ${senderMobile}` : ""
   }`;
 
