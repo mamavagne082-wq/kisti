@@ -64,7 +64,7 @@ npm run dev               # http://localhost:3000
 
 লগইন তথ্য নিরাপত্তার জন্য এখানে দেওয়া হয়নি — এডমিনের কাছ থেকে নিন। প্রথমবার সেটআপের সময় `npm run setup` চালালে এডমিন একাউন্ট তৈরি হয়।
 
-> এডমিন পোর্টালের ঠিকানা: **<https://admin.rmfbd.online>** (মূল সাইট থেকে `/admin` খুললে অটো এখানে চলে আসে)।
+> এডমিন পোর্টালের ঠিকানা: **<https://admin.amfbd.online>** (মূল সাইট থেকে `/admin` খুললে অটো এখানে চলে আসে)।
 
 > ⚠️ **জরুরি:** প্রোডাকশনে যাওয়ার আগে এডমিন পাসওয়ার্ড ও `JWT_SECRET` অবশ্যই বদলে ফেলবেন। চ্যাটে/কোডে পাসওয়ার্ড শেয়ার করবেন না — `.env` ফাইল কখনো GitHub-এ push করবেন না (`.gitignore`-এ যোগ করা আছে)।
 
@@ -75,7 +75,7 @@ npm run dev               # http://localhost:3000
 1. [vercel.com](https://vercel.com) → **Import Project** → এই GitHub রিপো সিলেক্ট করুন
 2. Build settings অটো ডিটেক্ট হবে (`npm run build`)
 3. **Environment Variables** যোগ করুন (নিচের টেবিল দেখুন)
-4. Deploy চাপুন — ডোমেইন পাবেন যেমন `https://rmf-micro-finance.vercel.app`
+4. Deploy চাপুন — ডোমেইন পাবেন যেমন `https://amf-micro-finance.vercel.app`
 5. প্রথম ডিপ্লয়ের পর Vercel-এ একবার **Console/Shell**-এ বা নিজের পিসি থেকে প্রোডাকশন DB-তে `npx prisma db push && npm run db:seed` চালান (Vercel Postgres/SQLite-এর জন্য [prisma/vercel-helper](https://www.prisma.io/docs/orm/prisma-client/deployment/serverless/deploy-to-vercel) গাইড দেখুন)।
 
 > 💡 **প্রোডাকশন ডাটাবেস টিপ:** SQLite ফাইল-ভিত্তিক হওয়ায় Vercel-এর সার্ভারলেসে স্থায়ী নয়। স্থায়ী ডাটার জন্য **Supabase/Turso (PostgreSQL)** ব্যবহার করুন — শুধু `prisma/schema.prisma`-এ `provider` ও `DATABASE_URL` বদলালেই হবে, বাকি সব কোড একই থাকবে।
@@ -103,9 +103,9 @@ git push -u origin main
 
 | Secret নাম | মান |
 | --- | --- |
-| `APP_URL` | আপনার ডিপ্লয় করা URL, যেমন `https://rmf-micro-finance.vercel.app` |
+| `APP_URL` | আপনার ডিপ্লয় করা URL, যেমন `https://amf-micro-finance.vercel.app` |
 | `JWT_SECRET` | একটি লম্বা র‍্যান্ডম স্ট্রিং |
-| `ADMIN_EMAIL` | `mdreanislam01@gmail.com` |
+| `ADMIN_EMAIL` | `alaminislam3829@gmail.com` |
 | `ADMIN_PASSWORD` | আপনার এডমিন পাসওয়ার্ড |
 | `SPV_API_KEY` | আপনার SPV API কী |
 | `SPV_MERCHANT_ID` | আপনার SPV মার্চেন্ট আইডি |
@@ -166,7 +166,7 @@ rmf-micro-finance/
 | সমস্যা | সমাধান |
 | --- | --- |
 | APK খুলে সাদা পেজ | GitHub Secrets-এ `APP_URL` সঠিক ডিপ্লয় URL দিয়েছেন কিনা দেখুন; আবার push করুন |
-| **এডমিন লগইন হচ্ছে না (ওয়েব/অ্যাপ)** | ১) ঠিকানা **<https://admin.rmfbd.online/admin/login>** কিনা দেখুন। ২) সঠিক এডমিন পাসওয়ার্ড দিন। ৩) মোবাইল দিয়ে চাইলে আপনার রেজিস্টার্ড নম্বর ব্যবহার করুন। ৪) ভুলে গেলে ডাটাবেজে সেভ করা পাসওয়ার্ড রিসেট করুন। |
+| **এডমিন লগইন হচ্ছে না (ওয়েব/অ্যাপ)** | ১) ঠিকানা **<https://admin.amfbd.online/admin/login>** কিনা দেখুন। ২) সঠিক এডমিন পাসওয়ার্ড দিন। ৩) মোবাইল দিয়ে চাইলে আপনার রেজিস্টার্ড নম্বর ব্যবহার করুন। ৪) ভুলে গেলে ডাটাবেজে সেভ করা পাসওয়ার্ড রিসেট করুন। |
 | এডমিন অ্যাপে খুলছে না, ব্রাউজারে চলে যাচ্ছে | `capacitor.config.ts`-এর `server.allowNavigation`-এ `admin.rmfbd.online` আছে কিনা দেখুন (এখন যোগ করা আছে), তারপর APK রি-বিল্ড করুন |
 | পেমেন্ট গেটওয়ে error | `.env`/Secrets-এ `SPV_API_KEY` ও `SPV_MERCHANT_ID` আছে কিনা দেখুন |
 | লোকালে DB রিসেট করতে চান | `rm prisma/dev.db && npm run setup` |

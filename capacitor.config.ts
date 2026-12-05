@@ -16,23 +16,23 @@ const config: CapacitorConfig = {
   },
   ...(serverUrl
     ? {
-        server: {
-          url: serverUrl,
-          cleartext: false,
-          androidScheme: "https",
-          // The public site and the admin portal live on two different hosts
-          // (rmfbd.online and admin.rmfbd.online). Without this list the
-          // WebView treats the admin host as "external" and kicks the user out
-          // of the app to the browser, so admin login never completes inside
-          // the APK. Keep both hosts (and any sibling subdomain) in-app.
-          allowNavigation: [
-            "rmfbd.online",
-            "*.rmfbd.online",
-            "www.rmfbd.online",
-            "admin.rmfbd.online",
-          ],
-        },
-      }
+      server: {
+        url: serverUrl,
+        cleartext: false,
+        androidScheme: "https",
+        // The public site and the admin portal live on two different hosts
+        // (rmfbd.online and admin.rmfbd.online). Without this list the
+        // WebView treats the admin host as "external" and kicks the user out
+        // of the app to the browser, so admin login never completes inside
+        // the APK. Keep both hosts (and any sibling subdomain) in-app.
+        allowNavigation: [
+          "amfbd.online",
+          "*.amfbd.online",
+          "www.amfbd.online",
+          "admin.amfbd.online",
+        ],
+      },
+    }
     : {}),
 };
 
