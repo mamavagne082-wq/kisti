@@ -117,7 +117,7 @@ export default function HomeClient() {
       <header className="relative bg-white shadow-sm sticky top-0 z-30">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
           <Link href="/" className={`${TAP} shrink-0`} aria-label="AMF হোম">
-            <img src="/rmf-logo.png" alt="AMF Micro Finance" className="h-10 w-auto" />
+            <img src="/amf-logo.png" alt="AMF Micro Finance" className="h-10 w-auto" />
           </Link>
           <nav className="hidden lg:flex items-center gap-6 text-sm font-bold text-[#173b34]">
             <Link href="/customer/login" className={`${TAP} hover:text-[#087f5b]`}>কাস্টমার লগইন</Link>
@@ -306,7 +306,7 @@ export default function HomeClient() {
       <footer className="bg-[#14532d] text-white">
         <div className="max-w-6xl mx-auto px-4 py-8 grid md:grid-cols-3 gap-6">
           <div>
-            <img src="/rmf-logo.png" alt="AMF Micro Finance" className="h-10 w-auto bg-white rounded-xl px-2 py-1" />
+            <img src="/amf-logo.png" alt="AMF Micro Finance" className="h-10 w-auto bg-white rounded-xl px-2 py-1" />
             <p className="mt-3 text-sm font-bold text-white/80 leading-relaxed">AMF — AMF Micro Finance।<br />ছোট উদ্যোগ, বড় সম্ভাবনা।</p>
           </div>
           <div>

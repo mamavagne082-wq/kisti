@@ -255,9 +255,9 @@ export default function CollectionPage() {
       <section className="print-hero rounded-[20px] border border-[#dce8e4] bg-white p-3.5 shadow-[0_8px_24px_rgba(18,61,51,.06)] sm:p-4">
         <div className="flex items-center gap-3">
           <img
-            src="/banner.jpg"
+            src="/amf-logo.png"
             alt="AMF Micro Finance"
-            className="h-[58px] w-[92px] shrink-0 rounded-[10px] object-cover object-left sm:h-[68px] sm:w-[120px]"
+            className="h-[58px] w-[92px] shrink-0 rounded-[10px] border border-[#e4eee9] bg-white object-contain p-1 sm:h-[68px] sm:w-[120px]"
           />
           <div className="min-w-0">
             <h2 className="m-0 text-[16px] font-black leading-tight text-[#163c35] sm:text-[18px]">{t("দৈনিক কালেকশন রিপোর্ট")}</h2>
