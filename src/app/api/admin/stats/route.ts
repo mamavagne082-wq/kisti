@@ -39,7 +39,7 @@ export const GET = apiHandler(async () => {
           paid,
           due: Math.max(0, due),
           installmentAmount: l.installmentAmount,
-          installmentsLeft: due > 0 ? Math.ceil(due / l.installmentAmount) : 0,
+          installmentsLeft: due > 0 && l.installmentAmount > 0 ? Math.ceil(due / l.installmentAmount) : 0,
           startDate: l.startDate,
         };
       })

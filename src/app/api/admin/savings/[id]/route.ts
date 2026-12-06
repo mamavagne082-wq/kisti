@@ -36,9 +36,13 @@ export const DELETE = apiHandler(async (req: Request, ctx: Ctx) => {
   }
 
   await prisma.$transaction([
+    prisma.collection.updateMany({
+      where: { savingTransactionId: ctx.params.id },
+      data: { savingTransactionId: null, savingAmount: 0 },
+    }),
     prisma.savingTransaction.delete({ where: { id: ctx.params.id } }),
     ...(saving
-      ? [prisma.saving.update({ where: { id: saving.id }, data: { balance: newBalance } })]
+      ? [prisma.saving.update({ where: { id: saving.id }, data: { balance: Math.max(0, newBalance) } })]
       : []),
   ]);
 

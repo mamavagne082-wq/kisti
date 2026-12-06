@@ -39,11 +39,20 @@ export const GET = apiHandler(async (_req: Request, ctx: Ctx) => {
     }),
   ]);
 
-  const loans = c.loans.map((l) => ({
-    ...l,
-    paid: l.payments.reduce((s, p) => s + p.amount, 0),
-    due: Math.max(0, l.totalReceivable - l.payments.reduce((s, p) => s + p.amount, 0)),
-  }));
+  const loans = c.loans.map((l) => {
+    const paid = l.payments.reduce((s, p) => s + p.amount, 0);
+    return {
+      ...l,
+      totalPayable: l.totalReceivable,
+      paid,
+      due: Math.max(0, l.totalReceivable - paid),
+    };
+  });
+
+  const payments = c.loans
+    .flatMap((l) => l.payments)
+    .sort((a, b) => new Date(b.paidAt).getTime() - new Date(a.paidAt).getTime())
+    .map((p) => ({ ...p, createdAt: p.paidAt }));
 
   const { pinHash, ...safe } = c;
   return ok({
@@ -55,6 +64,7 @@ export const GET = apiHandler(async (_req: Request, ctx: Ctx) => {
     savingTx,
     collections,
     onlinePayments,
+    payments,
     loans,
   });
 });
@@ -65,15 +75,24 @@ export const PUT = apiHandler(async (req: Request, ctx: Ctx) => {
   const body = await req.json();
   const data: any = {};
   for (const k of ["name", "address", "nid", "guardian", "photoUrl", "officerId", "area"]) {
-    if (k in body) data[k] = body[k] || null;
+    if (k in body) {
+      if (k === "name" && !String(body.name || "").trim()) {
+        throw new ApiError(400, "নাম আবশ্যক");
+      }
+      data[k] = body[k] ? String(body[k]).trim() : null;
+    }
   }
   if ("lat" in body) data.lat = body.lat != null && body.lat !== "" ? Number(body.lat) : null;
   if ("lng" in body) data.lng = body.lng != null && body.lng !== "" ? Number(body.lng) : null;
   if ("mobile" in body && body.mobile) {
-    const exists = await prisma.customer.findUnique({ where: { mobile: body.mobile } });
+    const cleanMobile = String(body.mobile).trim();
+    if (!/^01[0-9]{9}$/.test(cleanMobile)) {
+      throw new ApiError(400, "সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)");
+    }
+    const exists = await prisma.customer.findUnique({ where: { mobile: cleanMobile } });
     if (exists && exists.id !== ctx.params.id)
       throw new ApiError(409, "এই মোবাইল নম্বর অন্য কাস্টমারের");
-    data.mobile = body.mobile;
+    data.mobile = cleanMobile;
   }
   if ("isActive" in body) data.isActive = Boolean(body.isActive);
 

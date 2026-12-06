@@ -1,6 +1,6 @@
 "use client";
 import { t } from "@/lib/i18n";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 
 const ACTION_LABEL: Record<string, string> = {
@@ -18,7 +18,7 @@ export default function AuditPage() {
   const [action, setAction] = useState("");
   const [q, setQ] = useState("");
 
-  const load = () => {
+  const load = useCallback(() => {
     const params = new URLSearchParams();
     if (action) params.set("action", action);
     if (q) params.set("q", q);
@@ -31,9 +31,11 @@ export default function AuditPage() {
         }
       })
       .catch((e) => console.warn(e));
-  };
+  }, [action, q]);
 
-  useEffect(load, [action]);
+  useEffect(() => {
+    load();
+  }, [load]);
 
   return (
     <div className="space-y-4 pb-12">

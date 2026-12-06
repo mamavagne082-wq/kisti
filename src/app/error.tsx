@@ -54,7 +54,7 @@ export default function Error({
       }
     }, 1300);
     return () => clearTimeout(t);
-  }, []);
+  }, [error?.digest]);
 
   const msg = error?.message || "";
   const digest = error?.digest || "";

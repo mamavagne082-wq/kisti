@@ -12,7 +12,8 @@ export const PUT = apiHandler(async (req: Request, ctx: Ctx) => {
   const data: any = { updatedAt: new Date() };
   if (status) data.status = status;
   if (note !== undefined) data.note = note || null;
+  const existing = await prisma.loanApplication.findUnique({ where: { id: ctx.params.id } });
+  if (!existing) throw new ApiError(404, "আবেদন পাওয়া যায়নি");
   const app = await prisma.loanApplication.update({ where: { id: ctx.params.id }, data });
-  if (!app) throw new ApiError(404, "আবেদন পাওয়া যায়নি");
   return ok({ success: true, app });
 });

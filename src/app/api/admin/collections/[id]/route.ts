@@ -1,7 +1,7 @@
 export const dynamic = "force-dynamic";
 import { prisma } from "@/lib/prisma";
-import { requireAdmin, ApiError } from "@/lib/auth";;
-import { apiHandler, ok } from "@/lib/utils";;
+import { requireAdmin, ApiError } from "@/lib/auth";
+import { apiHandler, ok } from "@/lib/utils";
 
 type Ctx = { params: { id: string } };
 
@@ -46,7 +46,7 @@ export const PUT = apiHandler(async (req: Request, ctx: Ctx) => {
         if (lp) await recomputeLoan(lp.loanId);
       } else {
         if (lp) {
-          await tx.loanPayment.delete({ where: { id: col.loanPaymentId } });
+          await tx.loanPayment.deleteMany({ where: { id: col.loanPaymentId } });
           await recomputeLoan(lp.loanId);
         }
         finalLP = null;
@@ -80,7 +80,7 @@ export const PUT = apiHandler(async (req: Request, ctx: Ctx) => {
         finalST = col.savingTransactionId;
       } else {
         await tx.saving.update({ where: { id: sav.id }, data: { balance: Math.max(0, sav.balance - col.savingAmount) } });
-        await tx.savingTransaction.delete({ where: { id: col.savingTransactionId } });
+        await tx.savingTransaction.deleteMany({ where: { id: col.savingTransactionId } });
         finalST = null;
       }
     } else if (newSav > 0) {
@@ -119,7 +119,7 @@ export const DELETE = apiHandler(async (_req: Request, ctx: Ctx) => {
 
     if (col.loanPaymentId) {
       const lp = await tx.loanPayment.findUnique({ where: { id: col.loanPaymentId } });
-      await tx.loanPayment.delete({ where: { id: col.loanPaymentId } });
+      await tx.loanPayment.deleteMany({ where: { id: col.loanPaymentId } });
       if (lp) {
         const agg = await tx.loanPayment.aggregate({ where: { loanId: lp.loanId }, _sum: { amount: true } });
         const paid = agg._sum.amount || 0;
@@ -132,7 +132,7 @@ export const DELETE = apiHandler(async (_req: Request, ctx: Ctx) => {
       const sav = await tx.saving.findFirst({ where: { customerId: col.customerId } });
       if (sav)
         await tx.saving.update({ where: { id: sav.id }, data: { balance: Math.max(0, sav.balance - col.savingAmount) } });
-      await tx.savingTransaction.delete({ where: { id: col.savingTransactionId } });
+      await tx.savingTransaction.deleteMany({ where: { id: col.savingTransactionId } });
     }
     await tx.collection.delete({ where: { id } });
   });

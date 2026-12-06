@@ -2,7 +2,7 @@
 import { t } from "@/lib/i18n";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { generateStatementPdf } from "@/lib/statementPdf";
 import { generateReceiptPdf } from "@/lib/reportPdf";
 import Agreement from "@/components/Agreement";
@@ -17,17 +17,30 @@ export default function CustomerProfile() {
   const [showSavingModal, setShowSavingModal] = useState(false);
   const [savingForm, setSavingForm] = useState({ type: "DEPOSIT", amount: "500", note: "" });
 
-  const load = () => fetch(`/api/admin/customers/${id}`).then((r) => r.json()).then(setData);
-  useEffect(() => { load(); }, [id]);
+  const load = useCallback(() => {
+    if (!id) return;
+    fetch(`/api/admin/customers/${id}`)
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.error) setErr(d.error);
+        else setData(d);
+      })
+      .catch((e) => setErr(e?.message || "লোড করা যায়নি"));
+  }, [id]);
+  useEffect(() => {
+    load();
+  }, [load]);
 
   const money = (n: number) => "৳ " + Math.round(n || 0).toLocaleString();
   const c = data?.customer;
 
-  const activeLoan = (data?.loans || []).find((l: any) => l.status === "ACTIVE") || (data?.loans || [])[0];
-  const loanPrincipal = activeLoan?.principal || 0;
-  const savingBal = c?.savingBalance || 0;
-  const loanPaid = activeLoan?.paid || 0;
-  const remainingDue = activeLoan ? Math.max(0, (activeLoan.totalPayable || (loanPrincipal * 1.1)) - loanPaid) : 0;
+  const loansList = data?.loans || [];
+  const activeLoan = loansList.find((l: any) => l.status === "ACTIVE") || loansList[0];
+  const loanPrincipal = loansList.reduce((s: number, l: any) => s + (l.principal || 0), 0);
+  const savingBal = data?.savingBalance ?? c?.savingBalance ?? 0;
+  const loanPaid = loansList.reduce((s: number, l: any) => s + (l.paid || 0), 0);
+  const remainingDue = data?.totalDue ?? (activeLoan ? Math.max(0, (activeLoan.totalReceivable ?? activeLoan.totalPayable ?? loanPrincipal) - (activeLoan.paid || 0)) : 0);
+  const recentPayments = data?.payments || loansList.flatMap((l: any) => (l.payments || []).map((p: any) => ({ ...p, createdAt: p.paidAt || p.createdAt })));
 
   async function addSaving(e: React.FormEvent) {
     e.preventDefault();
@@ -262,32 +275,132 @@ export default function CustomerProfile() {
         </div>
       )}
 
-      {/* Recent Transactions List matching Screen 3 */}
-      <div className="bg-white rounded-3xl border border-[#e4eee9] p-5 shadow-sm space-y-3">
-        <h2 className="text-sm font-extrabold text-[#17352d] pb-2 border-b border-[#edf3f0]">
-          {t("সর্বশেষ লেনদেন")}
-        </h2>
-
-        <div className="space-y-2">
-          {(data.payments || []).slice(0, 8).map((p: any) => (
-            <div
-              key={p.id}
-              className="flex items-center justify-between p-3 rounded-2xl bg-[#f6faf8] border border-[#e4eee9]"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-[#dff5eb] text-[#087f55] grid place-items-center text-sm font-black shrink-0">
-                  🧾
+      {/* Tabbed Views */}
+      {tab === "loans" && (
+        <div className="bg-white rounded-3xl border border-[#e4eee9] p-5 shadow-sm space-y-3">
+          <h2 className="text-sm font-extrabold text-[#17352d] pb-2 border-b border-[#edf3f0]">
+            {t("ঋণসমূহ")} ({loansList.length})
+          </h2>
+          {loansList.length === 0 ? (
+            <p className="text-xs text-[#789089] text-center py-4">{t("কোনো ঋণ নেই")}</p>
+          ) : (
+            <div className="space-y-2">
+              {loansList.map((l: any) => (
+                <div key={l.id} className="p-3.5 rounded-2xl bg-[#f6faf8] border border-[#e4eee9] flex items-center justify-between gap-3">
+                  <div>
+                    <strong className="block text-xs font-extrabold text-[#17352d]">
+                      {money(l.principal)} • {l.frequency === "DAILY" ? t("দৈনিক") : l.frequency === "MONTHLY" ? t("মাসিক") : t("সাপ্তাহিক")}
+                    </strong>
+                    <small className="text-[10px] text-[#789089]">
+                      {t("মোট প্রাপ্য")}: {money(l.totalReceivable)} • {t("পরিশোধিত")}: {money(l.paid)}
+                    </small>
+                  </div>
+                  <div className="text-right">
+                    <strong className="block text-xs font-black text-[#b82e2e]">{t("বকেয়া")}: {money(l.due)}</strong>
+                    <span className={`inline-block mt-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold ${l.status === "ACTIVE" ? "bg-[#eaf8f2] text-[#087f55]" : "bg-slate-200 text-slate-700"}`}>
+                      {l.status === "ACTIVE" ? t("সক্রিয়") : l.status}
+                    </span>
+                  </div>
                 </div>
-                <div>
-                  <strong className="block text-xs font-extrabold text-[#17352d]">{t("কিস্তি পরিশোধ")}</strong>
-                  <small className="text-[10px] text-[#789089]">{new Date(p.createdAt).toLocaleDateString("bn-BD")}</small>
-                </div>
-              </div>
-              <strong className="text-xs font-extrabold text-[#087f55]">{money(p.amount)}</strong>
+              ))}
             </div>
-          ))}
+          )}
         </div>
-      </div>
+      )}
+
+      {tab === "savings" && (
+        <div className="bg-white rounded-3xl border border-[#e4eee9] p-5 shadow-sm space-y-3">
+          <div className="flex items-center justify-between pb-2 border-b border-[#edf3f0]">
+            <h2 className="text-sm font-extrabold text-[#17352d]">{t("সঞ্চয় লেনদেন")}</h2>
+            <span className="text-xs font-black text-[#087f55]">{t("ব্যালেন্স")}: {money(savingBal)}</span>
+          </div>
+          {(data.savingTx || []).length === 0 ? (
+            <p className="text-xs text-[#789089] text-center py-4">{t("কোনো সঞ্চয় লেনদেন নেই")}</p>
+          ) : (
+            <div className="space-y-2">
+              {(data.savingTx || []).map((tx: any) => (
+                <div key={tx.id} className="flex items-center justify-between p-3 rounded-2xl bg-[#f6faf8] border border-[#e4eee9]">
+                  <div>
+                    <strong className="block text-xs font-extrabold text-[#17352d]">
+                      {tx.type === "DEPOSIT" ? t("সঞ্চয় জমা") : t("সঞ্চয় উত্তোলন")}
+                    </strong>
+                    <small className="text-[10px] text-[#789089]">
+                      {new Date(tx.createdAt).toLocaleDateString("bn-BD")} {tx.note ? `• ${tx.note}` : ""}
+                    </small>
+                  </div>
+                  <strong className={`text-xs font-extrabold ${tx.type === "DEPOSIT" ? "text-[#087f55]" : "text-[#b82e2e]"}`}>
+                    {tx.type === "DEPOSIT" ? "+" : "-"} {money(tx.amount)}
+                  </strong>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {tab === "tx" && (
+        <div className="bg-white rounded-3xl border border-[#e4eee9] p-5 shadow-sm space-y-3">
+          <h2 className="text-sm font-extrabold text-[#17352d] pb-2 border-b border-[#edf3f0]">
+            {t("সকল কালেকশন ও লেনদেন")}
+          </h2>
+          {(data.collections || []).length === 0 && recentPayments.length === 0 ? (
+            <p className="text-xs text-[#789089] text-center py-4">{t("কোনো লেনদেন পাওয়া যায়নি")}</p>
+          ) : (
+            <div className="space-y-2">
+              {(data.collections || []).map((col: any) => (
+                <div key={col.id} className="flex items-center justify-between p-3 rounded-2xl bg-[#f6faf8] border border-[#e4eee9]">
+                  <div>
+                    <strong className="block text-xs font-extrabold text-[#17352d]">
+                      {t("কালেকশন")} ({col.method || "CASH"})
+                    </strong>
+                    <small className="text-[10px] text-[#789089]">
+                      {new Date(col.date).toLocaleDateString("bn-BD")} • {t("লোন")}: {money(col.loanAmount)} • {t("সঞ্চয়")}: {money(col.savingAmount)}
+                    </small>
+                  </div>
+                  <strong className="text-xs font-extrabold text-[#087f55]">
+                    {money((col.loanAmount || 0) + (col.savingAmount || 0))}
+                  </strong>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Recent Transactions List matching Screen 3 */}
+      {tab === "overview" && (
+        <div className="bg-white rounded-3xl border border-[#e4eee9] p-5 shadow-sm space-y-3">
+          <h2 className="text-sm font-extrabold text-[#17352d] pb-2 border-b border-[#edf3f0]">
+            {t("সর্বশেষ লেনদেন")}
+          </h2>
+
+          <div className="space-y-2">
+            {recentPayments.length === 0 ? (
+              <p className="text-xs text-[#789089] text-center py-3">{t("কোনো কিস্তি পরিশোধের তথ্য নেই")}</p>
+            ) : (
+              recentPayments.slice(0, 8).map((p: any) => (
+                <div
+                  key={p.id}
+                  className="flex items-center justify-between p-3 rounded-2xl bg-[#f6faf8] border border-[#e4eee9]"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-xl bg-[#dff5eb] text-[#087f55] grid place-items-center text-sm font-black shrink-0">
+                      🧾
+                    </div>
+                    <div>
+                      <strong className="block text-xs font-extrabold text-[#17352d]">{t("কিস্তি পরিশোধ")}</strong>
+                      <small className="text-[10px] text-[#789089]">
+                        {new Date(p.createdAt || p.paidAt || Date.now()).toLocaleDateString("bn-BD")}
+                      </small>
+                    </div>
+                  </div>
+                  <strong className="text-xs font-extrabold text-[#087f55]">{money(p.amount)}</strong>
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

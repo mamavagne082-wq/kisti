@@ -53,7 +53,7 @@ export default function GlobalError({
       }
     }, 1300);
     return () => clearTimeout(t);
-  }, []);
+  }, [error?.digest]);
 
   const reload = () => {
     try {

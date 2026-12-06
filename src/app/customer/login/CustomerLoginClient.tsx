@@ -247,11 +247,12 @@ export default function CustomerLoginClient({
 
       // 2. If Firebase confirmation result exists, verify Firebase
       if (otpConfirmationResult) {
-        await otpConfirmationResult.confirm(otpLoginCode.trim());
+        const cred = await otpConfirmationResult.confirm(otpLoginCode.trim());
+        const firebaseIdToken = await cred.user.getIdToken();
         const fbRes = await fetch("/api/auth/customer/otp-login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ mobile }),
+          body: JSON.stringify({ mobile, firebaseIdToken }),
         });
         const fbData = await fbRes.json();
         if (!fbRes.ok) throw new Error(fbData.error || "লগইন ব্যর্থ হয়েছে");
@@ -598,7 +599,8 @@ export default function CustomerLoginClient({
     setLoading(true);
 
     try {
-      await forgotConfirmationResult.confirm(forgotOtpCode.trim());
+      const cred = await forgotConfirmationResult.confirm(forgotOtpCode.trim());
+      const firebaseIdToken = await cred.user.getIdToken();
 
       const res = await fetch("/api/auth/customer/reset-pin", {
         method: "POST",
@@ -606,6 +608,7 @@ export default function CustomerLoginClient({
         body: JSON.stringify({
           mobile: forgotMobile.trim(),
           newPin: newPin.trim(),
+          firebaseIdToken,
         }),
       });
 

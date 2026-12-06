@@ -31,7 +31,8 @@ export default function SessionRestore() {
       let okSession = false;
       try {
         const r = await fetch("/api/admin/session", { credentials: "include" });
-        if (r.ok) okSession = true;
+        const d = await r.json().catch(() => null);
+        if (r.ok && d?.session) okSession = true;
       } catch {
         /* ignore */
       }

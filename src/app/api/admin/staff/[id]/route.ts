@@ -51,6 +51,10 @@ export const DELETE = apiHandler(async (_req: Request, ctx: Ctx) => {
   if (!target) throw new ApiError(404, "অফিসার পাওয়া যায়নি");
   if (target.role === "ADMIN") throw new ApiError(403, "এডমিন একাউন্ট মুছা যাবে না");
 
-  await prisma.staff.delete({ where: { id: ctx.params.id } });
+  await prisma.$transaction([
+    prisma.customer.updateMany({ where: { officerId: ctx.params.id }, data: { officerId: null } }),
+    prisma.collection.updateMany({ where: { staffId: ctx.params.id }, data: { staffId: null } }),
+    prisma.staff.delete({ where: { id: ctx.params.id } }),
+  ]);
   return ok({ success: true });
 });

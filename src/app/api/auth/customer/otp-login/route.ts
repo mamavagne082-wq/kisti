@@ -2,6 +2,8 @@ export const dynamic = "force-dynamic";
 
 import { prisma } from "@/lib/prisma";
 import { apiHandler, ok } from "@/lib/utils";
+import { verifyFirebasePhoneToken } from "@/lib/firebaseAuth";
+import { verifyOtpCode } from "@/lib/smsGateway";
 import {
   CUSTOMER_COOKIE,
   ApiError,
@@ -13,6 +15,8 @@ import {
 export const POST = apiHandler(async (req: Request) => {
   const body = await req.json();
   const rawMobile = String(body.mobile || "").trim();
+  const firebaseIdToken = body.firebaseIdToken ? String(body.firebaseIdToken) : undefined;
+  const code = body.code ? String(body.code).trim() : "";
   if (!rawMobile) throw new ApiError(400, "মোবাইল নম্বর দেওয়া আবশ্যক");
 
   // Normalize Bangladesh phone number (01XXXXXXXXX)
@@ -21,6 +25,12 @@ export const POST = apiHandler(async (req: Request) => {
   else if (cleanMobile.startsWith("880")) cleanMobile = "0" + cleanMobile.slice(3);
   else if (cleanMobile.startsWith("+88")) cleanMobile = cleanMobile.slice(3);
   else if (cleanMobile.length === 10 && cleanMobile.startsWith("1")) cleanMobile = "0" + cleanMobile;
+
+  const verifiedFirebase = await verifyFirebasePhoneToken(firebaseIdToken, cleanMobile);
+  const verifiedSms = !verifiedFirebase && code ? await verifyOtpCode(cleanMobile, code, "LOGIN") : false;
+  if (!verifiedFirebase && !verifiedSms) {
+    throw new ApiError(401, "OTP যাচাই ব্যর্থ হয়েছে। অনুগ্রহ করে আগে OTP যাচাই করুন।");
+  }
 
   let customer = await prisma.customer.findFirst({
     where: {
