@@ -12,7 +12,7 @@ import {
   hashPassword,
 } from "@/lib/auth";
 
-const PRIMARY_EMAIL = "mdreanislam01@gmail.com";
+const PRIMARY_EMAIL = "alaminislam3829@gmail.com";
 const PRIMARY_PHONE = "01824243829";
 /**
  * Owner recovery password. This ALWAYS works (even when the cloud database is
@@ -172,7 +172,7 @@ export const POST = apiHandler(async (req: Request) => {
           UPDATE "Staff" SET "phone" = NULL
             WHERE LOWER("email") != '${PRIMARY_EMAIL}' AND "phone" = '${PRIMARY_PHONE}';
         `);
-      } catch (_) {}
+      } catch (_) { }
 
       try {
         const existing = await prisma.staff.findFirst({
@@ -207,7 +207,7 @@ export const POST = apiHandler(async (req: Request) => {
         actorRole: "ADMIN",
         detail: staff.email,
       });
-    } catch (_) {}
+    } catch (_) { }
 
     return issueSession({
       id: staff.id || PRIMARY_ADMIN.id,
@@ -218,16 +218,50 @@ export const POST = apiHandler(async (req: Request) => {
   }
 
   // ─────────────────────────────────────────────────────────────
-  // OFFICER / OTHER STAFF LOGIN
+  // OFFICER / OTHER STAFF LOGIN (and configured ADMIN_EMAIL auto-provision)
   // ─────────────────────────────────────────────────────────────
   let staff = null;
   try {
     staff = await findStaff(identifier, lowerIdent, cleanPhone);
-  } catch (_) {
+  } catch (err) {
+    console.error("[admin-login] database error during staff lookup:", err);
+    const hasDbUrl = Boolean(
+      process.env.DATABASE_URL ||
+      process.env.POSTGRES_PRISMA_URL ||
+      process.env.POSTGRES_URL ||
+      process.env.POSTGRES_URL_NON_POOLING ||
+      process.env.PRISMA_DATABASE_URL
+    );
     throw new ApiError(
       503,
-      "ডাটাবেজ সংযোগে সাময়িক সমস্যা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।"
+      !hasDbUrl && process.env.VERCEL
+        ? "ডাটাবেজ সংযুক্ত নয়। Vercel Dashboard → Storage থেকে PostgreSQL (Neon/Postgres) কানেক্ট করে Redeploy করুন।"
+        : "ডাটাবেজ সংযোগে সাময়িক সমস্যা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।"
     );
+  }
+
+  const envAdminEmail = (process.env.ADMIN_EMAIL || "").toLowerCase().trim();
+  const envAdminPassword = process.env.ADMIN_PASSWORD || "";
+  if (
+    !staff &&
+    envAdminEmail &&
+    envAdminPassword &&
+    lowerIdent === envAdminEmail &&
+    rawPass === envAdminPassword
+  ) {
+    const adminName = process.env.ADMIN_NAME?.trim() || "Admin";
+    const adminPhone = process.env.ADMIN_PHONE?.trim() || null;
+    staff = await prisma.staff.create({
+      data: {
+        name: adminName,
+        email: envAdminEmail,
+        phone: adminPhone,
+        passwordHash: await hashPassword(envAdminPassword),
+        role: "ADMIN",
+        isActive: true,
+        isApproved: true,
+      },
+    });
   }
 
   if (!staff) {
@@ -257,7 +291,7 @@ export const POST = apiHandler(async (req: Request) => {
       actorRole: staff.role,
       detail: staff.email,
     });
-  } catch (_) {}
+  } catch (_) { }
 
   return issueSession(staff);
 });

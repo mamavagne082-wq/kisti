@@ -7,10 +7,21 @@
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
+const dbUrl =
+  process.env.DATABASE_URL ||
+  process.env.POSTGRES_PRISMA_URL ||
+  process.env.POSTGRES_URL ||
+  process.env.POSTGRES_URL_NON_POOLING ||
+  process.env.PRISMA_DATABASE_URL;
+
+if (dbUrl) {
+  process.env.DATABASE_URL = dbUrl;
+}
+
 const prisma = new PrismaClient();
 
 const DEFAULTS = {
-  company_name: "ALAMIN Micro Finance",
+  company_name: "AMF Micro Finance",
   about_title: "আমাদের সম্পর্কে",
   about_text:
     "AMF Micro Finance একটি বিশ্বস্ত ক্ষুদ্রঋণ ও সঞ্চয় সেবাদানকারী প্রতিষ্ঠান। আমরা মাঠ পর্যায়ে সহজ শর্তে লোন এবং নিরাপদ সঞ্চয়ের সুযোগ প্রদান করি।\n\nআমাদের লক্ষ্য — প্রান্তিক ও খুচ্রো উদ্যোক্তাদের আর্থিকভাবে স্বাবলম্বী করে তোলা।\n\nসেবাসমূহ:\n• সহজ শর্তে ক্ষুদ্রঋণ (দৈনিক/সাপ্তাহিক/মাসিক কিস্তি)\n• নিরাপদ সঞ্চয় স্কিম\n• দ্রুত ও ডিজিটাল পেমেন্ট সুবিধা (বিকাশ, নগদ, রকেট, কার্ড)",
@@ -37,29 +48,27 @@ async function main() {
   }
   const passwordHash = await bcrypt.hash(password, 10);
 
-  try {
-    await prisma.staff.deleteMany({
-      where: { email: "alaminislam3829@gmail.com" },
-    });
-  } catch (_) { }
-
   const existing = await prisma.staff.findFirst({
     where: phone ? { OR: [{ email }, { phone }] } : { email },
   });
 
   if (existing) {
-    await prisma.staff.update({
-      where: { id: existing.id },
-      data: {
-        email,
-        phone: phone || null,
-        passwordHash,
-        role: "ADMIN",
-        isActive: true,
-        isApproved: true,
-      },
-    });
-    console.log(`✔ Admin updated: ${email}${phone ? ` / ${phone}` : ""}`);
+    if (process.env.SEED_ONLY_IF_EMPTY === "1") {
+      console.log(`✔ Admin already exists: ${existing.email}`);
+    } else {
+      await prisma.staff.update({
+        where: { id: existing.id },
+        data: {
+          email,
+          phone: phone || null,
+          passwordHash,
+          role: "ADMIN",
+          isActive: true,
+          isApproved: true,
+        },
+      });
+      console.log(`✔ Admin updated: ${email}${phone ? ` / ${phone}` : ""}`);
+    }
   } else {
     await prisma.staff.create({
       data: {

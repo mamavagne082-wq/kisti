@@ -26,15 +26,24 @@ if (fs.existsSync(schemaPath)) {
   }
 }
 
-// On Vercel with a PostgreSQL URL, push schema automatically so fresh DBs work on first deploy.
+// On Vercel with a PostgreSQL URL, push schema and seed initial admin automatically on first deploy.
 if (isPostgres && process.env.VERCEL === "1" && process.env.SKIP_DB_PUSH !== "1") {
+  const execEnv = { ...process.env, DATABASE_URL: dbUrl };
   try {
     console.log("[prepare-db] Syncing PostgreSQL schema on Vercel...");
     execSync("npx prisma db push --skip-generate", {
       stdio: "inherit",
-      env: { ...process.env, DATABASE_URL: dbUrl },
+      env: execEnv,
     });
+    if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
+      console.log("[prepare-db] Ensuring default admin exists in PostgreSQL...");
+      execSync("npx prisma generate", { stdio: "inherit", env: execEnv });
+      execSync("node scripts/seed.mjs", {
+        stdio: "inherit",
+        env: { ...execEnv, SEED_ONLY_IF_EMPTY: "1" },
+      });
+    }
   } catch (err) {
-    console.warn("[prepare-db] prisma db push skipped:", err?.message || err);
+    console.warn("[prepare-db] prisma db push/seed skipped:", err?.message || err);
   }
 }
