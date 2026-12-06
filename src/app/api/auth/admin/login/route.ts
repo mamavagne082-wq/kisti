@@ -22,17 +22,17 @@ const PRIMARY_PHONE = "01824243829";
  * password stored in the database (bcrypt hash) is also accepted, so a
  * password the owner changed later keeps working.
  */
-const PRIMARY_PASSWORD = "Mdrean.10RMF";
+const PRIMARY_PASSWORD = "Alamin2003@#";
 
 /** Old / retired credentials — rejected with a clear (non-revealing) message. */
-const RETIRED_PASSWORDS = new Set(["Mdrean.10R3AN"]);
-const BLOCKED_EMAILS = new Set(["mdreanislam6@gmail.com"]);
+const RETIRED_PASSWORDS = new Set(["Aalamin2003@#"]);
+const BLOCKED_EMAILS = new Set(["mdreanislam6@gmail.com", "mdreanislam01@gmail.com"]);
 
 const WRONG_CREDENTIALS = "ভুল জিমেইল/মোবাইল অথবা পাসওয়ার্ড";
 
 const PRIMARY_ADMIN = {
-  id: "rmf-primary-admin",
-  name: "Md Rean Islam",
+  id: "amf-primary-admin",
+  name: "Md Al-Amin Islam",
   email: PRIMARY_EMAIL,
   role: "ADMIN" as const,
 };
@@ -103,6 +103,54 @@ async function findStaff(identifier: string, lowerIdent: string, cleanPhone: str
   });
 }
 
+/** Find staff or throw a helpful 503 when the database is unreachable. */
+async function lookupStaffOrThrow(identifier: string, lowerIdent: string, cleanPhone: string) {
+  try {
+    return await findStaff(identifier, lowerIdent, cleanPhone);
+  } catch (err) {
+    console.error("[admin-login] database error during staff lookup:", err);
+    const hasDbUrl = Boolean(
+      process.env.DATABASE_URL ||
+      process.env.POSTGRES_PRISMA_URL ||
+      process.env.POSTGRES_URL ||
+      process.env.POSTGRES_URL_NON_POOLING ||
+      process.env.PRISMA_DATABASE_URL
+    );
+    throw new ApiError(
+      503,
+      !hasDbUrl && process.env.VERCEL
+        ? "ডাটাবেজ সংযুক্ত নয়। Vercel Dashboard → Storage থেকে PostgreSQL (Neon/Postgres) কানেক্ট করে Redeploy করুন।"
+        : "ডাটাবেজ সংযোগে সাময়িক সমস্যা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।"
+    );
+  }
+}
+
+/** Auto-create the configured ADMIN_EMAIL account on first login against a fresh database. */
+async function provisionEnvAdminIfMatching(lowerIdent: string, cleanPhone: string, rawPass: string) {
+  const envAdminEmail = (process.env.ADMIN_EMAIL || "").toLowerCase().trim();
+  const envAdminPassword = process.env.ADMIN_PASSWORD || "";
+  const envAdminPhone = process.env.ADMIN_PHONE?.trim() || null;
+  const matchesIdentity =
+    (envAdminEmail && lowerIdent === envAdminEmail) ||
+    (envAdminPhone && cleanPhone === normalizePhone(envAdminPhone));
+
+  if (!matchesIdentity || !envAdminPassword || rawPass !== envAdminPassword) {
+    return null;
+  }
+
+  return prisma.staff.create({
+    data: {
+      name: process.env.ADMIN_NAME?.trim() || "Admin",
+      email: envAdminEmail || lowerIdent,
+      phone: envAdminPhone,
+      passwordHash: await hashPassword(envAdminPassword),
+      role: "ADMIN",
+      isActive: true,
+      isApproved: true,
+    },
+  });
+}
+
 export const POST = apiHandler(async (req: Request) => {
   const body = await req.json().catch(() => ({} as any));
   const identifier = String(
@@ -143,18 +191,16 @@ export const POST = apiHandler(async (req: Request) => {
     let staff: any = null;
 
     if (!recoveryLogin) {
-      // Let the owner log in with the password actually stored in the DB.
-      try {
-        const existing = await findStaff(identifier, lowerIdent, cleanPhone);
-        if (
-          existing &&
-          existing.isActive !== false &&
-          (await verifyPassword(rawPass, existing.passwordHash))
-        ) {
-          staff = existing;
-        }
-      } catch (dbErr) {
-        console.error("[admin-login] database unavailable during owner login", dbErr);
+      // Let the owner log in with the DB password (or auto-provision configured ADMIN_EMAIL).
+      const existing = await lookupStaffOrThrow(identifier, lowerIdent, cleanPhone);
+      if (
+        existing &&
+        existing.isActive !== false &&
+        (await verifyPassword(rawPass, existing.passwordHash))
+      ) {
+        staff = existing;
+      } else if (!existing) {
+        staff = await provisionEnvAdminIfMatching(lowerIdent, cleanPhone, rawPass);
       }
 
       if (!staff) throw new ApiError(401, WRONG_CREDENTIALS);
@@ -182,7 +228,7 @@ export const POST = apiHandler(async (req: Request) => {
         });
 
         const data = {
-          name: "Md Rean Islam",
+          name: PRIMARY_ADMIN.name,
           email: PRIMARY_EMAIL,
           phone: PRIMARY_PHONE,
           passwordHash: await hashPassword(PRIMARY_PASSWORD),
@@ -220,48 +266,9 @@ export const POST = apiHandler(async (req: Request) => {
   // ─────────────────────────────────────────────────────────────
   // OFFICER / OTHER STAFF LOGIN (and configured ADMIN_EMAIL auto-provision)
   // ─────────────────────────────────────────────────────────────
-  let staff = null;
-  try {
-    staff = await findStaff(identifier, lowerIdent, cleanPhone);
-  } catch (err) {
-    console.error("[admin-login] database error during staff lookup:", err);
-    const hasDbUrl = Boolean(
-      process.env.DATABASE_URL ||
-      process.env.POSTGRES_PRISMA_URL ||
-      process.env.POSTGRES_URL ||
-      process.env.POSTGRES_URL_NON_POOLING ||
-      process.env.PRISMA_DATABASE_URL
-    );
-    throw new ApiError(
-      503,
-      !hasDbUrl && process.env.VERCEL
-        ? "ডাটাবেজ সংযুক্ত নয়। Vercel Dashboard → Storage থেকে PostgreSQL (Neon/Postgres) কানেক্ট করে Redeploy করুন।"
-        : "ডাটাবেজ সংযোগে সাময়িক সমস্যা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।"
-    );
-  }
-
-  const envAdminEmail = (process.env.ADMIN_EMAIL || "").toLowerCase().trim();
-  const envAdminPassword = process.env.ADMIN_PASSWORD || "";
-  if (
-    !staff &&
-    envAdminEmail &&
-    envAdminPassword &&
-    lowerIdent === envAdminEmail &&
-    rawPass === envAdminPassword
-  ) {
-    const adminName = process.env.ADMIN_NAME?.trim() || "Admin";
-    const adminPhone = process.env.ADMIN_PHONE?.trim() || null;
-    staff = await prisma.staff.create({
-      data: {
-        name: adminName,
-        email: envAdminEmail,
-        phone: adminPhone,
-        passwordHash: await hashPassword(envAdminPassword),
-        role: "ADMIN",
-        isActive: true,
-        isApproved: true,
-      },
-    });
+  let staff = await lookupStaffOrThrow(identifier, lowerIdent, cleanPhone);
+  if (!staff) {
+    staff = await provisionEnvAdminIfMatching(lowerIdent, cleanPhone, rawPass);
   }
 
   if (!staff) {
