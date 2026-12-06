@@ -5,14 +5,14 @@
   "description": "AMF Micro Finance - Loan & Savings Management System (Admin + Customer Portal)",
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && next build",
+    "build": "node scripts/prepare-db.mjs && prisma generate && next build",
     "start": "next start",
     "lint": "next lint",
-    "db:generate": "prisma generate",
-    "db:push": "prisma db push",
+    "db:generate": "node scripts/prepare-db.mjs && prisma generate",
+    "db:push": "node scripts/prepare-db.mjs && prisma db push",
     "db:seed": "node --env-file=.env scripts/seed.mjs",
-    "setup": "prisma generate && prisma db push && node --env-file=.env scripts/seed.mjs",
-    "postinstall": "prisma generate"
+    "setup": "node scripts/prepare-db.mjs && prisma generate && prisma db push && node --env-file=.env scripts/seed.mjs",
+    "postinstall": "node scripts/prepare-db.mjs && prisma generate"
   },
   "prisma": {
     "seed": "node --env-file=.env scripts/seed.mjs"
