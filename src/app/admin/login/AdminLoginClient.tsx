@@ -5,23 +5,13 @@ import LanguageToggle from "@/components/LanguageToggle";
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { initializeApp, getApps, getApp } from "firebase/app";
+import { getFirebaseApp, initFirebaseAnalytics } from "@/lib/firebaseClient";
 import {
   getAuth,
   RecaptchaVerifier,
   signInWithPhoneNumber,
   ConfirmationResult,
 } from "firebase/auth";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyAXdGry3AzBGwoKrCJbvgr5bXOSAaHlbYs",
-  authDomain: "rmf-micro-finance-34f06.firebaseapp.com",
-  projectId: "rmf-micro-finance-34f06",
-  storageBucket: "rmf-micro-finance-34f06.firebasestorage.app",
-  messagingSenderId: "337330630883",
-  appId: "1:337330630883:web:754fa0e1f7c6cf351cd5d6",
-  measurementId: "G-FBL5R2PSVL",
-};
 
 export default function AdminLoginClient({
   initialError,
@@ -62,7 +52,8 @@ export default function AdminLoginClient({
 
   useEffect(() => {
     try {
-      const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+      const app = getFirebaseApp();
+      void initFirebaseAnalytics();
       const auth = getAuth(app);
 
       if (!recaptchaVerifierRef.current) {
@@ -148,7 +139,7 @@ export default function AdminLoginClient({
     setLoading(true);
 
     try {
-      const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+      const app = getFirebaseApp();
       const auth = getAuth(app);
 
       if (!recaptchaVerifierRef.current) {

@@ -1,6 +1,6 @@
 import { createRemoteJWKSet, jwtVerify } from "jose";
 
-const FIREBASE_PROJECT_ID = "rmf-micro-finance-34f06";
+const FIREBASE_PROJECT_ID = process.env.FIREBASE_PROJECT_ID || "project-f2a346fd-8927-4d0e-91a";
 const FIREBASE_JWKS = createRemoteJWKSet(
   new URL("https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com")
 );
