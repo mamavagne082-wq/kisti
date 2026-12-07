@@ -26,7 +26,7 @@ const PRIMARY_PASSWORD = "Alamin2003@#";
 
 /** Old / retired credentials — rejected with a clear (non-revealing) message. */
 const RETIRED_PASSWORDS = new Set(["Aalamin2003@#"]);
-const BLOCKED_EMAILS = new Set(["mdreanislam6@gmail.com", "mdreanislam01@gmail.com"]);
+const BLOCKED_EMAILS = new Set(["alaminislam3829@gmail.com", "alaminislam3829@gmail.com"]);
 
 const WRONG_CREDENTIALS = "ভুল জিমেইল/মোবাইল অথবা পাসওয়ার্ড";
 
