@@ -18,9 +18,10 @@ const dbUrl =
 const directDbUrl =
   process.env.POSTGRES_URL_NON_POOLING ||
   process.env.DATABASE_URL_UNPOOLED ||
+  process.env.POSTGRES_URL ||
   dbUrl;
 
-const isPostgres = /^postgres(ql)?:\/\//i.test(dbUrl.trim());
+const isPostgres = /^(postgres|postgresql|prisma\+postgres):\/\//i.test(dbUrl.trim());
 const targetProvider = isPostgres ? "postgresql" : "sqlite";
 
 if (fs.existsSync(schemaPath)) {

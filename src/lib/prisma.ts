@@ -7,29 +7,36 @@ import { PrismaClient } from "@prisma/client";
 // query instead (the schema reads env("DATABASE_URL")).
 
 // Normalize database connection environment variables
-const dbUrl =
-  process.env.DATABASE_URL ||
-  process.env.POSTGRES_PRISMA_URL ||
-  process.env.POSTGRES_URL ||
-  process.env.POSTGRES_URL_NON_POOLING ||
-  process.env.DATABASE_URL_UNPOOLED ||
-  process.env.PRISMA_DATABASE_URL ||
-  process.env.STORAGE_DATABASE_URL ||
-  process.env.STORAGE_POSTGRES_URL ||
-  process.env.NEON_DATABASE_URL;
+const DB_ENV_KEYS = [
+  "DATABASE_URL",
+  "POSTGRES_PRISMA_URL",
+  "POSTGRES_URL",
+  "POSTGRES_URL_NON_POOLING",
+  "DATABASE_URL_UNPOOLED",
+  "PRISMA_DATABASE_URL",
+  "STORAGE_DATABASE_URL",
+  "STORAGE_POSTGRES_URL",
+  "NEON_DATABASE_URL",
+] as const;
+
+export function getDatabaseInfo() {
+  for (const key of DB_ENV_KEYS) {
+    const val = (process.env[key] || "").trim();
+    if (val) {
+      const m = val.match(/^([a-zA-Z0-9+_-]+):/);
+      const scheme = m ? m[1].toLowerCase() : "unknown";
+      const isPostgres = /^(postgres|postgresql|prisma\+postgres)$/i.test(scheme);
+      return { hasUrl: true, sourceVar: key, scheme, isPostgres, url: val };
+    }
+  }
+  return { hasUrl: false, sourceVar: null as string | null, scheme: null as string | null, isPostgres: false, url: "" };
+}
+
+const dbInfo = getDatabaseInfo();
+const dbUrl = dbInfo.url || undefined;
 
 export function hasDatabaseUrl(): boolean {
-  return Boolean(
-    process.env.DATABASE_URL ||
-      process.env.POSTGRES_PRISMA_URL ||
-      process.env.POSTGRES_URL ||
-      process.env.POSTGRES_URL_NON_POOLING ||
-      process.env.DATABASE_URL_UNPOOLED ||
-      process.env.PRISMA_DATABASE_URL ||
-      process.env.STORAGE_DATABASE_URL ||
-      process.env.STORAGE_POSTGRES_URL ||
-      process.env.NEON_DATABASE_URL
-  );
+  return dbInfo.hasUrl;
 }
 
 if (dbUrl) {
