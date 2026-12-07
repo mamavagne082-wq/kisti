@@ -121,7 +121,7 @@ export default function CustomerLoginClient({
 
       const data = await res.json();
       if (!res.ok || !data.success) {
-        throw new Error(data.message || "ভুল মোবাইল নম্বর অথবা পাসওয়ার্ড/পিন");
+        throw new Error(data.error || data.message || "ভুল মোবাইল নম্বর অথবা পাসওয়ার্ড/পিন");
       }
 
       router.push(next || "/customer");
@@ -200,6 +200,9 @@ export default function CustomerLoginClient({
         err?.message?.includes("billing-not-enabled") ||
         err?.code === "auth/operation-not-allowed" ||
         err?.message?.includes("operation-not-allowed") ||
+        err?.code === "auth/unauthorized-domain" ||
+        err?.code === "auth/invalid-app-credential" ||
+        err?.code === "auth/captcha-check-failed" ||
         err?.message?.includes("region enabled")
       ) {
         errMsg = "⚠️ SMS গেটওয়ে অথবা পিন দিয়ে লগইন করুন। আপনি নিচের '← পাসওয়ার্ড / পিন দিয়ে লগইন করুন' চেপে সরাসরি তাৎক্ষণিক লগইন করতে পারেন।";
@@ -353,6 +356,9 @@ export default function CustomerLoginClient({
         err?.code === "auth/billing-not-enabled" ||
         err?.message?.includes("billing-not-enabled") ||
         err?.code === "auth/operation-not-allowed" ||
+        err?.code === "auth/unauthorized-domain" ||
+        err?.code === "auth/invalid-app-credential" ||
+        err?.code === "auth/captcha-check-failed" ||
         err?.message?.includes("region enabled") ||
         err?.message?.includes("auth/operation-not-allowed")
       ) {
@@ -415,7 +421,7 @@ export default function CustomerLoginClient({
 
       const data = await res.json();
       if (!res.ok || !data.success) {
-        throw new Error(data.message || "একাউন্ট তৈরি করা যায়নি");
+        throw new Error(data.error || data.message || "একাউন্ট তৈরি করা যায়নি");
       }
 
       setStatusMsg({
@@ -811,7 +817,7 @@ export default function CustomerLoginClient({
               <p className="text-xs text-[#70827d] mt-0.5">
                 {otpLoginSent
                   ? `${mobile} ${t("নম্বরে পাঠানো ৬ সংখ্যার কোড লিখুন")}`
-                  : "আপনার নিবন্ধিত মোবাইল নম্বর দিন"}
+                  : t("আপনার নিবন্ধিত মোবাইল নম্বর দিন")}
               </p>
             </div>
 

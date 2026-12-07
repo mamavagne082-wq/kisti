@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { ApiError } from "./auth";
+import { hasDatabaseUrl } from "./prisma";
 
 export function ok(data: any = { success: true }) {
   return NextResponse.json(data);
@@ -19,9 +20,17 @@ export function apiHandler(fn: (req: Request, ctx: any) => Promise<any>) {
       // Sanitize internal database / Prisma connection error messages
       const rawMsg = String(e?.message || "");
       let userMsg = "সার্ভারে সাময়িক সমস্যা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।";
-      if (rawMsg.includes("Environment variable not found") || rawMsg.includes("POSTGRES") || rawMsg.includes("database")) {
+      if (!hasDatabaseUrl() && process.env.VERCEL) {
+        userMsg = "ক্লাউড ডাটাবেজ (Neon/Postgres) সংযুক্ত নেই। Vercel → Storage থেকে Postgres/Neon কানেক্ট করে Redeploy করুন।";
+      } else if (
+        rawMsg.includes("Environment variable not found") ||
+        rawMsg.includes("POSTGRES") ||
+        rawMsg.includes("database") ||
+        rawMsg.includes("Prisma") ||
+        rawMsg.includes("prisma")
+      ) {
         userMsg = "ডাটাবেজ সংযোগে সাময়িক সমস্যা হয়েছে। ক্লাউড ডাটাবেজ সংযোগ নিশ্চিত করুন।";
-      } else if (rawMsg && !rawMsg.includes("prisma") && !rawMsg.includes("Invocation")) {
+      } else if (rawMsg && !rawMsg.includes("Invocation")) {
         userMsg = rawMsg;
       }
 

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import LanguageToggle from "@/components/LanguageToggle";
+import { useT } from "@/lib/i18n";
 
 const MAP_URL = "https://maps.app.goo.gl/rckQiNdBJP5ovTwc7";
 const FACEBOOK_URL = "https://www.facebook.com/rockallamin.allamin/";
@@ -110,28 +111,29 @@ const MENU_LINKS = [
 
 export default function HomeClient() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { t } = useT();
 
   return (
     <div className="min-h-screen bg-[#f0fdf4] text-slate-800 [-webkit-tap-highlight-color:transparent]">
       {/* Header */}
       <header className="relative bg-white shadow-sm sticky top-0 z-30">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-          <Link href="/" className={`${TAP} shrink-0`} aria-label="AMF হোম">
+          <Link href="/" className={`${TAP} shrink-0`} aria-label={t("AMF হোম")}>
             <img src="/amf-logo.png" alt="AMF Micro Finance" className="h-10 w-auto" />
           </Link>
           <nav className="hidden lg:flex items-center gap-6 text-sm font-bold text-[#173b34]">
-            <Link href="/customer/login" className={`${TAP} hover:text-[#087f5b]`}>কাস্টমার লগইন</Link>
-            <Link href="/apply" className={`${TAP} hover:text-[#087f5b]`}>আবেদন করুন</Link>
-            <a href={MAP_URL} target="_blank" rel="noreferrer" className={`${TAP} hover:text-[#087f5b]`}>আমাদের অবস্থান</a>
-            <a href={FACEBOOK_URL} target="_blank" rel="noreferrer" className={`${TAP} hover:text-[#087f5b]`}>ফেসবুক</a>
-            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className={`${TAP} hover:text-[#087f5b]`}>হোয়াটসঅ্যাপ</a>
-            <a href={CALL_URL} className={`${TAP} hover:text-[#087f5b]`}>কল করুন</a>
+            <Link href="/customer/login" className={`${TAP} hover:text-[#087f5b]`}>{t("কাস্টমার লগইন")}</Link>
+            <Link href="/apply" className={`${TAP} hover:text-[#087f5b]`}>{t("আবেদন করুন")}</Link>
+            <a href={MAP_URL} target="_blank" rel="noreferrer" className={`${TAP} hover:text-[#087f5b]`}>{t("আমাদের অবস্থান")}</a>
+            <a href={FACEBOOK_URL} target="_blank" rel="noreferrer" className={`${TAP} hover:text-[#087f5b]`}>{t("ফেসবুক")}</a>
+            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className={`${TAP} hover:text-[#087f5b]`}>{t("হোয়াটসঅ্যাপ")}</a>
+            <a href={CALL_URL} className={`${TAP} hover:text-[#087f5b]`}>{t("কল করুন")}</a>
           </nav>
           <div className="flex items-center gap-2">
             <LanguageToggle compact />
             <button
               type="button"
-              aria-label="মেনু"
+              aria-label={t("মেনু")}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((v) => !v)}
               className={`lg:hidden w-10 h-10 rounded-full bg-[#087f5b] text-white flex items-center justify-center ${TAP}`}
@@ -147,11 +149,11 @@ export default function HomeClient() {
             {MENU_LINKS.map((item) =>
               item.internal ? (
                 <Link key={item.label} href={item.href} onClick={() => setMenuOpen(false)} className="block rounded-xl px-4 py-3 text-sm font-bold text-[#173b34] hover:bg-[#e9f8f1] focus:outline-none active:bg-[#e9f8f1]">
-                  {item.label}
+                  {t(item.label)}
                 </Link>
               ) : (
                 <a key={item.label} href={item.href} target={item.href.startsWith("tel:") ? undefined : "_blank"} rel="noreferrer" onClick={() => setMenuOpen(false)} className="block rounded-xl px-4 py-3 text-sm font-bold text-[#173b34] hover:bg-[#e9f8f1] focus:outline-none active:bg-[#e9f8f1]">
-                  {item.label}
+                  {t(item.label)}
                 </a>
               )
             )}
@@ -165,30 +167,30 @@ export default function HomeClient() {
           <div>
             <span className="inline-block bg-[#dcfce7] text-[#15803d] text-xs font-black px-3 py-1.5 rounded-full">AMF • AMF Micro Finance</span>
             <h1 className="mt-4 text-3xl md:text-5xl font-black leading-tight text-[#14532d]">
-              ক্ষুদ্র ব্যবসায়ীদের জন্য
-              <span className="block text-[#1d4ed8]">ক্ষুদ্র ঋণ এখন আরও সহজ!</span>
+              {t("ক্ষুদ্র ব্যবসায়ীদের জন্য")}
+              <span className="block text-[#1d4ed8]">{t("ক্ষুদ্র ঋণ এখন আরও সহজ!")}</span>
             </h1>
             <p className="mt-4 text-[15px] md:text-base leading-relaxed text-slate-600 font-medium">
-              আপনার ছোট ব্যবসা বড় করার স্বপ্ন পূরণে AMF দিচ্ছে সহজ শর্তে ক্ষুদ্র ব্যবসায়িক ঋণ।
+              {t("আপনার ছোট ব্যবসা বড় করার স্বপ্ন পূরণে AMF দিচ্ছে সহজ শর্তে ক্ষুদ্র ব্যবসায়িক ঋণ।")}
             </p>
             <ul className="mt-5 space-y-2.5 text-[15px] font-bold text-[#173b34]">
-              <li className="flex items-center gap-2.5"><CheckIcon />সহজ আবেদন প্রক্রিয়া</li>
-              <li className="flex items-center gap-2.5"><CheckIcon />দ্রুত ঋণ অনুমোদন</li>
-              <li className="flex items-center gap-2.5"><CheckIcon />সুবিধাজনক কিস্তির ব্যবস্থা</li>
+              <li className="flex items-center gap-2.5"><CheckIcon />{t("সহজ আবেদন প্রক্রিয়া")}</li>
+              <li className="flex items-center gap-2.5"><CheckIcon />{t("দ্রুত ঋণ অনুমোদন")}</li>
+              <li className="flex items-center gap-2.5"><CheckIcon />{t("সুবিধাজনক কিস্তির ব্যবস্থা")}</li>
             </ul>
             <div className="mt-7 flex flex-col sm:flex-row gap-3">
               <Link href="/customer/login" className={`flex-1 sm:flex-none sm:min-w-[220px] min-h-[52px] bg-gradient-to-r from-[#22c55e] to-[#15803d] hover:from-[#16a34a] hover:to-[#166534] text-white rounded-full px-5 flex items-center justify-center gap-2.5 font-black text-base shadow-md shadow-green-900/20 ${TAP}`}>
-                <span className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center"><UserIcon className="w-5 h-5" /></span> কাস্টমার লগইন <span aria-hidden="true">→</span>
+                <span className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center"><UserIcon className="w-5 h-5" /></span> {t("কাস্টমার লগইন")} <span aria-hidden="true">→</span>
               </Link>
               <Link href="/apply" className={`flex-1 sm:flex-none sm:min-w-[220px] min-h-[52px] bg-gradient-to-r from-[#3b82f6] to-[#1e40af] hover:from-[#2563eb] hover:to-[#1e3a8a] text-white rounded-full px-5 flex items-center justify-center gap-2.5 font-black text-base shadow-md shadow-blue-900/20 ${TAP}`}>
-                <span className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center"><ApplyIcon className="w-5 h-5" /></span> আবেদন করুন <span aria-hidden="true">→</span>
+                <span className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center"><ApplyIcon className="w-5 h-5" /></span> {t("আবেদন করুন")} <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
           <div className="relative">
-            <img src="/home-shops.png" alt="স্থানীয় ব্যবসা" className="w-full aspect-[4/3] object-cover rounded-[28px] border-4 border-[#bbf7d0] shadow-lg" />
+            <img src="/home-shops.png" alt={t("স্থানীয় ব্যবসা")} className="w-full aspect-[4/3] object-cover rounded-[28px] border-4 border-[#bbf7d0] shadow-lg" />
             <div className="absolute -bottom-4 left-4 bg-[#15803d] text-white rounded-2xl px-4 py-2.5 font-black text-sm shadow-lg">
-              আপনার ব্যবসার সঙ্গী <span className="text-[#fde047]">AMF</span>
+              {t("আপনার ব্যবসার সঙ্গী")} <span className="text-[#fde047]">AMF</span>
             </div>
           </div>
         </section>
@@ -197,63 +199,63 @@ export default function HomeClient() {
         <section className="grid grid-cols-2 md:grid-cols-4 gap-3">
           <a href={MAP_URL} target="_blank" rel="noreferrer" className={`bg-white rounded-2xl border border-[#dceae5] p-4 flex flex-col items-center gap-2 text-center shadow-sm ${TAP}`}>
             <span className="w-11 h-11 rounded-full bg-[#ede9fe] text-[#7c3aed] flex items-center justify-center"><PinIcon /></span>
-            <strong className="text-sm font-black text-[#173b34]">আমাদের অবস্থান</strong>
-            <span className="text-xs font-medium text-slate-500">উলিপুর কুড়িগ্রাম</span>
+            <strong className="text-sm font-black text-[#173b34]">{t("আমাদের অবস্থান")}</strong>
+            <span className="text-xs font-medium text-slate-500">{t("উলিপুর কুড়িগ্রাম")}</span>
           </a>
           <a href={FACEBOOK_URL} target="_blank" rel="noreferrer" className={`bg-white rounded-2xl border border-[#dceae5] p-4 flex flex-col items-center gap-2 text-center shadow-sm ${TAP}`}>
             <span className="w-11 h-11 rounded-full bg-[#1877f2] text-white flex items-center justify-center font-black text-xl">f</span>
-            <strong className="text-sm font-black text-[#173b34]">ফেসবুক পেজ</strong>
+            <strong className="text-sm font-black text-[#173b34]">{t("ফেসবুক পেজ")}</strong>
             <span className="text-xs font-medium text-slate-500">AMF Micro Finance</span>
           </a>
           <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className={`bg-white rounded-2xl border border-[#dceae5] p-4 flex flex-col items-center gap-2 text-center shadow-sm ${TAP}`}>
             <span className="w-11 h-11 rounded-full bg-[#dcfce7] text-[#16a34a] flex items-center justify-center"><ChatIcon /></span>
-            <strong className="text-sm font-black text-[#173b34]">হোয়াটসঅ্যাপ</strong>
-            <span className="text-xs font-medium text-slate-500">মেসেজ করুন</span>
+            <strong className="text-sm font-black text-[#173b34]">{t("হোয়াটসঅ্যাপ")}</strong>
+            <span className="text-xs font-medium text-slate-500">{t("মেসেজ করুন")}</span>
           </a>
           <a href={CALL_URL} className={`bg-white rounded-2xl border border-[#dceae5] p-4 flex flex-col items-center gap-2 text-center shadow-sm ${TAP}`}>
             <span className="w-11 h-11 rounded-full bg-[#dcfce7] text-[#15803d] flex items-center justify-center"><PhoneIcon /></span>
-            <strong className="text-sm font-black text-[#173b34]">সরাসরি কল করুন</strong>
+            <strong className="text-sm font-black text-[#173b34]">{t("সরাসরি কল করুন")}</strong>
             <span className="text-xs font-black text-[#15803d]">01824243829</span>
           </a>
         </section>
 
         {/* About */}
         <section className="mt-10 bg-white rounded-[28px] border border-[#dceae5] p-5 md:p-8 grid md:grid-cols-2 gap-6 items-center shadow-sm">
-          <img src="/home-shops.png" alt="স্থানীয় দোকান" className="w-full aspect-[4/3] object-cover rounded-3xl" />
+          <img src="/home-shops.png" alt={t("স্থানীয় দোকান")} className="w-full aspect-[4/3] object-cover rounded-3xl" />
           <div>
-            <h2 className="text-2xl font-black text-[#14532d]">আমাদের সম্পর্কে</h2>
+            <h2 className="text-2xl font-black text-[#14532d]">{t("আমাদের সম্পর্কে")}</h2>
             <p className="mt-3 text-[15px] leading-relaxed text-slate-600 font-medium">
-              AMF (AMF Micro Finance) একটি বিশ্বস্ত ক্ষুদ্র ঋণদান প্রতিষ্ঠান। দেশের ছোট ব্যবসায়ী, দোকানদার, পেশাজীবী ও উদ্যোক্তাদের পাশে থেকে আমরা দিচ্ছি সহজ শর্তে ক্ষুদ্র ব্যবসায়িক ঋণ, যাতে আপনার ব্যবসা হয় আরও বড়, স্বপ্ন হয় আরও সফল।
+              {t("AMF (AMF Micro Finance) একটি বিশ্বস্ত ক্ষুদ্র ঋণদান প্রতিষ্ঠান। দেশের ছোট ব্যবসায়ী, দোকানদার, পেশাজীবী ও উদ্যোক্তাদের পাশে থেকে আমরা দিচ্ছি সহজ শর্তে ক্ষুদ্র ব্যবসায়িক ঋণ, যাতে আপনার ব্যবসা হয় আরও বড়, স্বপ্ন হয় আরও সফল।")}
             </p>
             <blockquote className="mt-5 border-l-4 border-[#16a34a] bg-[#f0fdf4] rounded-r-2xl px-4 py-3">
-              <p className="text-lg font-black text-[#15803d] leading-snug">“ছোট উদ্যোগ, বড় সম্ভাবনা”</p>
+              <p className="text-lg font-black text-[#15803d] leading-snug">{t("“ছোট উদ্যোগ, বড় সম্ভাবনা”")}</p>
             </blockquote>
           </div>
         </section>
 
         {/* Services */}
         <section className="mt-12">
-          <h2 className="text-2xl font-black text-[#14532d] text-center">আমাদের সেবা সমূহ</h2>
+          <h2 className="text-2xl font-black text-[#14532d] text-center">{t("আমাদের সেবা সমূহ")}</h2>
           <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div className="bg-white rounded-3xl border border-[#dceae5] p-5 text-center shadow-sm">
               <span className="mx-auto w-14 h-14 rounded-2xl bg-[#ffedd5] text-[#ea580c] flex items-center justify-center"><ShopIcon /></span>
-              <strong className="block mt-3 text-[15px] font-black text-[#173b34]">ক্ষুদ্র ব্যবসায়িক ঋণ</strong>
-              <p className="mt-1 text-[13px] text-slate-500 font-medium">ছোট ব্যবসার জন্য সহজ শর্তে ঋণ</p>
+              <strong className="block mt-3 text-[15px] font-black text-[#173b34]">{t("ক্ষুদ্র ব্যবসায়িক ঋণ")}</strong>
+              <p className="mt-1 text-[13px] text-slate-500 font-medium">{t("ছোট ব্যবসার জন্য সহজ শর্তে ঋণ")}</p>
             </div>
             <div className="bg-white rounded-3xl border border-[#dceae5] p-5 text-center shadow-sm">
               <span className="mx-auto w-14 h-14 rounded-2xl bg-[#dcfce7] text-[#15803d] flex items-center justify-center"><UsersIcon /></span>
-              <strong className="block mt-3 text-[15px] font-black text-[#173b34]">উদ্যোক্তা উন্নয়ন সহায়তা</strong>
-              <p className="mt-1 text-[13px] text-slate-500 font-medium">উদ্যোক্তাদের পাশে থেকে এগিয়ে নেওয়া</p>
+              <strong className="block mt-3 text-[15px] font-black text-[#173b34]">{t("উদ্যোক্তা উন্নয়ন সহায়তা")}</strong>
+              <p className="mt-1 text-[13px] text-slate-500 font-medium">{t("উদ্যোক্তাদের পাশে থেকে এগিয়ে নেওয়া")}</p>
             </div>
             <div className="bg-white rounded-3xl border border-[#dceae5] p-5 text-center shadow-sm">
               <span className="mx-auto w-14 h-14 rounded-2xl bg-[#dbeafe] text-[#2563eb] flex items-center justify-center"><MoneyIcon /></span>
-              <strong className="block mt-3 text-[15px] font-black text-[#173b34]">সহজ কিস্তি পরিশোধ ব্যবস্থা</strong>
-              <p className="mt-1 text-[13px] text-slate-500 font-medium">দৈনিক, সাপ্তাহিক ও মাসিক কিস্তি</p>
+              <strong className="block mt-3 text-[15px] font-black text-[#173b34]">{t("সহজ কিস্তি পরিশোধ ব্যবস্থা")}</strong>
+              <p className="mt-1 text-[13px] text-slate-500 font-medium">{t("দৈনিক, সাপ্তাহিক ও মাসিক কিস্তি")}</p>
             </div>
             <div className="bg-white rounded-3xl border border-[#dceae5] p-5 text-center shadow-sm">
               <span className="mx-auto w-14 h-14 rounded-2xl bg-[#ede9fe] text-[#7c3aed] flex items-center justify-center"><HeadsetIcon /></span>
-              <strong className="block mt-3 text-[15px] font-black text-[#173b34]">আর্থিক পরামর্শ ও সহায়তা</strong>
-              <p className="mt-1 text-[13px] text-slate-500 font-medium">ব্যবসার হিসাব ও পরিকল্পনায় পরামর্শ</p>
+              <strong className="block mt-3 text-[15px] font-black text-[#173b34]">{t("আর্থিক পরামর্শ ও সহায়তা")}</strong>
+              <p className="mt-1 text-[13px] text-slate-500 font-medium">{t("ব্যবসার হিসাব ও পরিকল্পনায় পরামর্শ")}</p>
             </div>
           </div>
         </section>
@@ -261,9 +263,9 @@ export default function HomeClient() {
         {/* Address + Map */}
         <section className="mt-10 grid md:grid-cols-2 gap-3">
           <div className="bg-white rounded-3xl border border-[#dceae5] p-5 md:p-6 shadow-sm">
-            <h3 className="text-lg font-black text-[#14532d] flex items-center gap-2"><span className="text-[#7c3aed]"><PinIcon /></span> আমাদের ঠিকানা</h3>
-            <p className="mt-2 text-[15px] font-black text-[#1d4ed8] leading-snug">উলিপুর কুড়িগ্রাম</p>
-            <p className="mt-4 text-sm font-bold text-[#173b34]">যোগাযোগ:</p>
+            <h3 className="text-lg font-black text-[#14532d] flex items-center gap-2"><span className="text-[#7c3aed]"><PinIcon /></span> {t("আমাদের ঠিকানা")}</h3>
+            <p className="mt-2 text-[15px] font-black text-[#1d4ed8] leading-snug">{t("উলিপুর কুড়িগ্রাম")}</p>
+            <p className="mt-4 text-sm font-bold text-[#173b34]">{t("যোগাযোগ:")}</p>
             <div className="mt-2 flex flex-wrap gap-2">
               <a href="tel:+8801824243829" className={`min-h-[44px] px-4 rounded-full bg-[#e9f8f1] text-[#087f5b] font-black text-sm flex items-center gap-2 ${TAP}`}>📞 01824243829</a>
               <a href="tel:+8801824243829" className={`min-h-[44px] px-4 rounded-full bg-[#e9f8f1] text-[#087f5b] font-black text-sm flex items-center gap-2 ${TAP}`}>📞 01824243829</a>
@@ -271,7 +273,7 @@ export default function HomeClient() {
           </div>
           <div className="bg-white rounded-3xl border border-[#dceae5] overflow-hidden shadow-sm flex flex-col">
             <div className="relative">
-              <svg viewBox="0 0 400 210" className="w-full h-auto block" role="img" aria-label="ম্যাপ প্রিভিউ">
+              <svg viewBox="0 0 400 210" className="w-full h-auto block" role="img" aria-label={t("ম্যাপ প্রিভিউ")}>
                 <rect width="400" height="210" fill="#eef4ec" />
                 <rect x="0" y="0" width="150" height="95" fill="#d1fae5" />
                 <rect x="240" y="130" width="160" height="80" fill="#dbeafe" />
@@ -283,7 +285,7 @@ export default function HomeClient() {
                 <rect x="300" y="150" width="80" height="45" fill="#ffffff" stroke="#e2e8f0" />
               </svg>
               <span className="absolute left-3 top-3 bg-white/95 rounded-full shadow px-3 py-1.5 text-xs font-black text-[#173b34] flex items-center gap-1.5">
-                <span className="text-[#dc2626]"><PinIcon className="w-4 h-4" /></span> উলিপুর কুড়িগ্রাম
+                <span className="text-[#dc2626]"><PinIcon className="w-4 h-4" /></span> {t("উলিপুর কুড়িগ্রাম")}
               </span>
               <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                 <span className="relative flex items-center justify-center">
@@ -293,9 +295,9 @@ export default function HomeClient() {
               </span>
             </div>
             <div className="p-4 md:p-5 flex items-center justify-between gap-3">
-              <p className="text-sm font-bold text-[#173b34] leading-snug">উলিপুর কুড়িগ্রাম<br />উলিপুর কুড়িগ্রাম</p>
+              <p className="text-sm font-bold text-[#173b34] leading-snug">{t("উলিপুর কুড়িগ্রাম")}<br />{t("উলিপুর কুড়িগ্রাম")}</p>
               <a href={MAP_URL} target="_blank" rel="noreferrer" className={`shrink-0 min-h-[46px] px-4 rounded-full bg-[#15803d] hover:bg-[#166534] text-white text-sm font-black flex items-center gap-2 shadow-md ${TAP}`}>
-                <span className="text-white"><PinIcon className="w-4 h-4" /></span> View on Google Maps
+                <span className="text-white"><PinIcon className="w-4 h-4" /></span> {t("View on Google Maps")}
               </a>
             </div>
           </div>
@@ -307,33 +309,33 @@ export default function HomeClient() {
         <div className="max-w-6xl mx-auto px-4 py-8 grid md:grid-cols-3 gap-6">
           <div>
             <img src="/amf-logo.png" alt="AMF Micro Finance" className="h-10 w-auto bg-white rounded-xl px-2 py-1" />
-            <p className="mt-3 text-sm font-bold text-white/80 leading-relaxed">AMF — AMF Micro Finance।<br />ছোট উদ্যোগ, বড় সম্ভাবনা।</p>
+            <p className="mt-3 text-sm font-bold text-white/80 leading-relaxed">AMF — AMF Micro Finance।<br />{t("ছোট উদ্যোগ, বড় সম্ভাবনা।")}</p>
           </div>
           <div>
-            <h4 className="font-black">দ্রুত লিংক</h4>
+            <h4 className="font-black">{t("দ্রুত লিংক")}</h4>
             <ul className="mt-3 space-y-2 text-sm font-bold text-white/80">
-              <li><Link href="/customer/login" className={TAP}>কাস্টমার লগইন</Link></li>
-              <li><Link href="/apply" className={TAP}>আবেদন করুন</Link></li>
-              <li><a href={MAP_URL} target="_blank" rel="noreferrer" className={TAP}>আমাদের অবস্থান</a></li>
+              <li><Link href="/customer/login" className={TAP}>{t("কাস্টমার লগইন")}</Link></li>
+              <li><Link href="/apply" className={TAP}>{t("আবেদন করুন")}</Link></li>
+              <li><a href={MAP_URL} target="_blank" rel="noreferrer" className={TAP}>{t("আমাদের অবস্থান")}</a></li>
             </ul>
           </div>
           <div>
-            <h4 className="font-black">যোগাযোগ</h4>
-            <p className="mt-3 text-sm font-bold text-white/80 leading-relaxed">উলিপুর কুড়িগ্রাম</p>
+            <h4 className="font-black">{t("যোগাযোগ")}</h4>
+            <p className="mt-3 text-sm font-bold text-white/80 leading-relaxed">{t("উলিপুর কুড়িগ্রাম")}</p>
             <p className="mt-2 text-sm font-black">
               <a href="tel:+8801824243829" className={TAP}>01824243829</a>
               <span className="mx-2 text-white/50">|</span>
               <a href="tel:+8801824243829" className={TAP}>01824243829</a>
             </p>
             <div className="mt-3 flex items-center gap-2">
-              <a href={FACEBOOK_URL} target="_blank" rel="noreferrer" aria-label="ফেসবুক" className={`w-9 h-9 rounded-full bg-[#1877f2] text-white flex items-center justify-center font-black ${TAP}`}>f</a>
-              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="হোয়াটসঅ্যাপ" className={`w-9 h-9 rounded-full bg-[#25d366] text-white flex items-center justify-center ${TAP}`}><ChatIcon className="w-5 h-5" /></a>
-              <span aria-label="ইউটিউব" title="ইউটিউব" className="w-9 h-9 rounded-full bg-[#ff0000] text-white flex items-center justify-center text-xs">▶</span>
+              <a href={FACEBOOK_URL} target="_blank" rel="noreferrer" aria-label={t("ফেসবুক")} className={`w-9 h-9 rounded-full bg-[#1877f2] text-white flex items-center justify-center font-black ${TAP}`}>f</a>
+              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label={t("হোয়াটসঅ্যাপ")} className={`w-9 h-9 rounded-full bg-[#25d366] text-white flex items-center justify-center ${TAP}`}><ChatIcon className="w-5 h-5" /></a>
+              <span aria-label={t("ইউটিউব")} title={t("ইউটিউব")} className="w-9 h-9 rounded-full bg-[#ff0000] text-white flex items-center justify-center text-xs">▶</span>
             </div>
           </div>
         </div>
         <div className="border-t border-white/15 py-4 text-center text-xs font-bold text-white/70">
-          © 2025 AMF | AMF Micro Finance. সর্বাধিক সেবায় জন্য পাশে আছি।
+          © 2025 AMF | AMF Micro Finance. {t("সর্বাধিক সেবায় জন্য পাশে আছি।")}
         </div>
       </footer>
     </div>

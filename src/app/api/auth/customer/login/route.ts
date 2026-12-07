@@ -12,10 +12,21 @@ import {
 
 export const POST = apiHandler(async (req: Request) => {
   const { mobile, pin } = await req.json();
-  if (!mobile || !pin) throw new ApiError(400, "মোবাইল নম্বর ও পিন দিন");
+  const rawMobile = String(mobile || "").trim();
+  if (!rawMobile || !pin) throw new ApiError(400, "মোবাইল নম্বর ও পিন দিন");
 
-  const customer = await prisma.customer.findUnique({
-    where: { mobile: String(mobile).trim() },
+  let clean = rawMobile.replace(/[^\d+]/g, "");
+  if (clean.startsWith("+880")) clean = "0" + clean.slice(4);
+  else if (clean.startsWith("880")) clean = "0" + clean.slice(3);
+  else if (clean.startsWith("+88")) clean = clean.slice(3);
+  else if (clean.length === 10 && clean.startsWith("1")) clean = "0" + clean;
+
+  const candidates = Array.from(
+    new Set([rawMobile, clean, "+88" + clean, "88" + clean].filter(Boolean))
+  );
+
+  const customer = await prisma.customer.findFirst({
+    where: { OR: candidates.map((m) => ({ mobile: m })) },
   });
   if (!customer || !customer.isActive) throw new ApiError(401, "ভুল মোবাইল নম্বর অথবা পিন");
 

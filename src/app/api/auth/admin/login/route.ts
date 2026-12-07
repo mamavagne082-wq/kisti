@@ -1,6 +1,6 @@
 export const dynamic = "force-dynamic";
 
-import { prisma } from "@/lib/prisma";
+import { hasDatabaseUrl, prisma } from "@/lib/prisma";
 import { apiHandler, ok } from "@/lib/utils";
 import { audit } from "@/lib/audit";
 import {
@@ -109,16 +109,9 @@ async function lookupStaffOrThrow(identifier: string, lowerIdent: string, cleanP
     return await findStaff(identifier, lowerIdent, cleanPhone);
   } catch (err) {
     console.error("[admin-login] database error during staff lookup:", err);
-    const hasDbUrl = Boolean(
-      process.env.DATABASE_URL ||
-      process.env.POSTGRES_PRISMA_URL ||
-      process.env.POSTGRES_URL ||
-      process.env.POSTGRES_URL_NON_POOLING ||
-      process.env.PRISMA_DATABASE_URL
-    );
     throw new ApiError(
       503,
-      !hasDbUrl && process.env.VERCEL
+      !hasDatabaseUrl() && process.env.VERCEL
         ? "ডাটাবেজ সংযুক্ত নয়। Vercel Dashboard → Storage থেকে PostgreSQL (Neon/Postgres) কানেক্ট করে Redeploy করুন।"
         : "ডাটাবেজ সংযোগে সাময়িক সমস্যা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।"
     );
